@@ -25,3 +25,5 @@ How the big ARCANON came about: what was asked for, what was built, what was sen
 **A front door.** There was none: the address led straight to the table. Michael asked for something more creative, with ASTRON and NUMERON as examples, and on seeing the table's plain form, "very boring". The new page is a fortune teller's tent at night, painted like the cards, with three real cards on the painted table to turn over. The table got the same paintings, the readers got faces, and the cards now lie on a violet cloth.
 
 The page was first held back until all 78 cards were ready. It went up with 34 instead, and the cartridge's pictures standing in for the rest.
+
+**Counting.** The first pass got the easy cards right and most of the crowded ones wrong: six swords for the Nine, eleven coins for the Ten. The Ten of Swords had exactly ten. Four were so nearly right that a small program mended them. Two cups short of nine, the innkeeper on the Nine of Cups was given one at each end of the bench, and suits it. The rest had their scenes written again, saying where things stand and not only how many.

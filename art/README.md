@@ -4,7 +4,7 @@ The cards in `public/cards/cartridge/` are the Atari cartridge's own, drawn by a
 
 ## The linocut pack
 
-Painted from 2026-12-25 with `flux-2-klein-4b` through `limn`. What each card shows is in [`tools/paint.py`](../tools/paint.py), and `picked.json` gives the seed of the painting that was chosen for each. The pictures as painted are too large to keep here. `tools/pack.py` trims their paper edges and gives them all one frame.
+Painted from 2026-12-25 with `flux-2-klein-4b` through `limn`. What each card shows is in [`tools/paint.py`](../tools/paint.py), and `picked.json` gives the seed of the painting that was chosen for each. The pictures as painted are too large to keep here. `tools/pack.py` trims their paper edges and gives them all one frame. A seed with an m after it was mended by `tools/mend.py`.
 
 The welcome page's pictures are cut by `tools/welcome.py`: the tent (seed 11), the caravan (6), and the cheeky (4), warm (3) and mysterious (4) readers.
 
