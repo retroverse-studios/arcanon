@@ -22,9 +22,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      - run: pnpm build
-      # The table goes under /app/, as NUMERON's and ASTRON's do. site/ is the front door.
-      - run: cp -r dist site/app
+      # The welcome page at the root, and the table under /app/, as NUMERON and ASTRON have them.
+      - run: pnpm site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

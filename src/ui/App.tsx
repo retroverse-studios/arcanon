@@ -5,12 +5,12 @@ import { reader } from '../core/reader';
 import { shuffle } from '../core/shuffle';
 import { SPREADS } from '../core/spreads';
 import { Board, ask } from './Board';
-import { DECKS } from './decks';
+import { DECKS, portrait, saveDeck, savedDeck } from './decks';
 import { Fan } from './Fan';
 import { Sit, type Wishes } from './Sit';
 
 type Stage = 'sit' | 'shuffle' | 'pick' | 'read';
-const FRESH: Wishes = { asked: '', spread: 1, voice: 0, all: true, turned: true };
+const FRESH: Wishes = { asked: '', spread: 1, voice: 0, all: true, turned: true, deck: savedDeck() };
 
 export function App() {
   const [stage, setStage] = useState<Stage>('sit'), [wishes, setWishes] = useState(FRESH);
@@ -18,7 +18,7 @@ export function App() {
   const [cards, setCards] = useState<Dealt[]>([]), [turned, setTurned] = useState<boolean[]>([]);
   const [chosen, setChosen] = useState<number | null>(null), [told, setTold] = useState(false);
   const [holding, setHolding] = useState(false), [note, setNote] = useState('');
-  const deck = DECKS[0]!, spread = SPREADS[wishes.spread]!, panel = useRef<HTMLDivElement>(null);
+  const deck = DECKS[wishes.deck]!, spread = SPREADS[wishes.spread]!, panel = useRef<HTMLDivElement>(null);
   const reading: Reading = { spread: wishes.spread, voice: wishes.voice, cards };
 
   // A link, from another browser or the cartridge's QR code: the cards are on the table, face up.
@@ -78,9 +78,10 @@ export function App() {
       </header>
       <main data-stage={stage}>
         {note && <p className="note" role="status">{note}</p>}
-        {stage === 'sit' && <Sit wishes={wishes} onChange={setWishes} onReady={() => { setNote(''); setStage('shuffle'); }} />}
+        {stage === 'sit' && <Sit wishes={wishes} onChange={(w) => { if (w.deck !== wishes.deck) saveDeck(w.deck); setWishes(w); }} onReady={() => { setNote(''); setStage('shuffle'); }} />}
         {stage === 'shuffle' && (
           <section className="shuffle">
+            <img className="opposite" src={portrait(VOICES[wishes.voice]!)} alt="" />
             <h1>{wishes.spread === 3 ? 'Ask it so that yes or no will do' : 'Think of your question'}</h1>
             <button type="button" className={'pile' + (holding ? ' holding' : '')} autoFocus
               onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setHolding(true); }} onPointerUp={letGo} onPointerCancel={() => setHolding(false)}
@@ -119,6 +120,7 @@ export function App() {
                 {done && spread.reader && !told && <button type="button" className="go" onClick={() => setTold(true)}>Hear the reader out</button>}
                 {sum && (
                   <article className="reader" key={wishes.voice} aria-live="polite">
+                    <img className="face" src={portrait(VOICES[wishes.voice]!)} alt="" />
                     <p>{sum.hello}</p>
                     <p>{sum.first}</p>
                     <p>{sum.second}</p>
@@ -133,7 +135,7 @@ export function App() {
                     {VOICES.map((v, i) => <button key={v} type="button" aria-pressed={i === wishes.voice} onClick={() => { setWishes({ ...wishes, voice: i }); if (location.hash) history.replaceState(null, '', '#' + toDigits({ ...reading, voice: i })); }}>{v}</button>)}
                   </div>
                 )}
-                {done && <div className="after"><button type="button" onClick={link}>Copy a link</button><button type="button" onClick={again}>Shuffle again</button></div>}
+                {done && <div className="after"><button type="button" onClick={link}>Copy a link</button><button type="button" onClick={() => { const at = (wishes.deck + 1) % DECKS.length; saveDeck(at); setWishes({ ...wishes, deck: at }); }}>See the {DECKS[(wishes.deck + 1) % DECKS.length]!.name} cards</button><button type="button" onClick={again}>Shuffle again</button></div>}
               </section>
             )}
           </div>

@@ -2,6 +2,14 @@
 
 The cards in `public/cards/cartridge/` are the Atari cartridge's own, drawn by a program: see [its art](https://github.com/retroverse-studios/arcanon-2600/tree/main/art).
 
+## The linocut pack
+
+Painted from 2026-12-25 with `flux-2-klein-4b` through `limn`. What each card shows is in [`tools/paint.py`](../tools/paint.py), and `picked.json` gives the seed of the painting that was chosen for each. The pictures as painted are too large to keep here. `tools/pack.py` trims their paper edges and gives them all one frame.
+
+The welcome page's pictures are cut by `tools/welcome.py`: the tent (seed 11), the caravan (6), and the cheeky (4), warm (3) and mysterious (4) readers.
+
+**What went wrong:** one line of the prompt said what people wear, and the model took it as an order for people. Seven of them stood under the Wheel of Fortune. The line is gone. Counting is as hard as expected: the first Nine of Cups had seven cups, and a boy was given three arms to reach the fourth cup.
+
 ## Trials for a painted pack
 
 Three cards in three looks, side by side in `trials/looks.jpg`. Painted on 2026-12-25 with `flux-2-klein-4b` through `limn`, at 832 by 1216, and picked from two of each. The seeds, in the order Fool, Star, Three of Cups: gouache 11, 12, 11; linocut 11, 12, 12; cut paper 11, 11, 12.

@@ -1,6 +1,6 @@
-/* A table at night: the violet and gold of the card's back. */
+/* A fortune teller's tent at night. The inks are the cards'. */
 :root {
-  --night: #170a2b; --cloth: #26123f; --line: #5a3a86; --ink: #fbf3e4; --soft: #cdbbe4; --gold: #f4cf5c; --coral: #e8605f;
+  --night: #020317; --cloth: #25103d; --line: #8a5b96; --ink: #fbf0da; --soft: #d6c8e2; --gold: #e3b344; --coral: #f27a66; --plum: #5b2a66; --side: clamp(1.1rem, 5vw, 5rem);
   --disp: 'Marcellus', Palatino, serif; --body: 'Alegreya Sans', 'Trebuchet MS', sans-serif;
   color-scheme: dark;
 }
@@ -26,35 +26,56 @@ footer p { max-width: 62rem; margin: 0 auto 0.4rem; }
 .note { border: 1px solid var(--gold); background: var(--cloth); padding: 0.6rem 1rem; margin-bottom: 1.4rem; }
 
 /* sitting down */
-.sit { display: grid; gap: 2.4rem; max-width: 62rem; margin: 0 auto; }
-.mind span { display: block; font: 400 clamp(2.4rem, 6vw, 4rem)/1.05 var(--disp); margin-bottom: 0.8rem; }
+main[data-stage='sit'] { max-width: none; padding: 0; }
+main[data-stage='sit'] .note { margin: 1rem var(--side); }
+.seat { position: relative; }
+.seat > img { width: 100%; height: clamp(24rem, 44vw, 42rem); object-fit: cover; object-position: 50% 40%; }
+.mind { position: absolute; left: var(--side); bottom: clamp(2rem, 6vw, 6rem); width: 37vw; display: grid; gap: 1.6rem; justify-items: start; }
+.mind label { width: 100%; }
+.mind span { display: block; font: 400 clamp(2.4rem, 4.6vw, 5rem)/1 var(--disp); margin-bottom: 0.8rem; text-wrap: balance; }
 .mind input { width: 100%; font-size: 1.5rem; background: none; border: 0; border-bottom: 2px solid var(--line); padding: 0.5rem 0; }
 .mind input:focus { outline: 0; border-color: var(--gold); }
 ::placeholder { color: var(--soft); opacity: 0.8; }
-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-legend { font-size: 1.6rem; margin-bottom: 0.9rem; padding: 0; }
+fieldset { border: 0; margin: 0; padding: clamp(2.5rem, 5vw, 4.5rem) var(--side); min-width: 0; }
+legend { float: left; width: 100%; font-size: clamp(1.9rem, 3.6vw, 3rem); margin-bottom: 1.6rem; padding: 0; }
+legend + * { clear: both; }
 .spreads { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0 2rem; }
-.spreads label, .readers label { position: relative; display: grid; align-items: center; cursor: pointer; border-top: 1px solid var(--line); padding: 0.8rem 0.6rem; }
-.spreads label { grid-template-columns: 5rem 1fr; gap: 1rem; min-height: 6.4rem; }
-.spreads input, .readers input { position: absolute; opacity: 0; }
-.spreads b, .readers b { display: block; font-size: 1.25rem; }
-.spreads label > span:last-child, .readers label > span { color: var(--soft); line-height: 1.3; }
-.spreads b, .readers b { color: var(--ink); }
-.spreads label:has(:checked), .readers label:has(:checked) { background: var(--cloth); box-shadow: inset 0 3px var(--gold); }
-.spreads label:has(:focus-visible), .readers label:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: -3px; }
-.mini { --w: min(1.25rem, calc(5rem / var(--cols) / 1.15)); --h: calc(var(--w) * 1.48); position: relative; width: calc(var(--w) * 1.15 * var(--cols)); height: calc(var(--h) * 1.12 * var(--rows)); justify-self: center; }
-.mini i { position: absolute; left: calc(var(--x) * var(--w) * 1.15); top: calc(var(--y) * var(--h) * 1.12); width: var(--w); height: var(--h); background: var(--line); border: 1px solid var(--soft); }
+.spreads label, .readers label, .packs label { position: relative; display: grid; align-items: center; cursor: pointer; padding: 0.8rem; }
+.spreads label { grid-template-columns: 7.5rem 1fr; gap: 1.2rem; min-height: 9rem; }
+.spreads input, .readers input, .packs input { position: absolute; opacity: 0; }
+.spreads b, .readers b, .packs b { display: block; font-size: 1.25rem; }
+.spreads label > span:last-child, .readers label > span, .packs label > span { color: var(--soft); line-height: 1.3; }
+.spreads b, .readers b, .packs b { color: var(--ink); }
+.spreads label:has(:checked), .packs label:has(:checked) { background: var(--plum); }
+.spreads label:has(:focus-visible), .readers label:has(:focus-visible), .packs label:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: -3px; }
+.mini { --w: min(2.1rem, calc(7.5rem / var(--cols) / 1.15), calc(8rem / var(--rows) / 1.65)); --h: calc(var(--w) * 1.48); position: relative; width: calc(var(--w) * 1.15 * var(--cols)); height: calc(var(--h) * 1.12 * var(--rows)); justify-self: center; }
+.mini i { position: absolute; left: calc(var(--x) * var(--w) * 1.15); top: calc(var(--y) * var(--h) * 1.12); width: var(--w); height: var(--h); background: var(--back) center / cover; }
 .mini i.across { rotate: 90deg; }
-label:has(:checked) .mini i { background: var(--gold); border-color: #1a1400; }
-.readers { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2rem; }
+.who { background: var(--plum); }
+.readers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem clamp(1rem, 2.5vw, 2.5rem); }
+.readers label { align-content: start; padding: 0; gap: 0.7rem; }
+.readers img { width: 100%; height: auto; aspect-ratio: 1.12; object-fit: cover; object-position: 50% 15%; outline: 0 solid var(--gold); transition: outline-width 0.15s; }
+.readers label:has(:checked) img { outline-width: 6px; }
+.readers label:has(:checked) b { color: var(--gold); }
+.readers b { font: 400 1.9rem/1.2 var(--disp); }
+.packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 2rem; }
+.packs label { grid-template-columns: 7.5rem 1fr; gap: 1.2rem; }
+.peek { position: relative; display: block; height: 7.4rem; }
+.peek img { position: absolute; left: 0.6rem; top: 0.3rem; width: 4.4rem; rotate: -7deg; box-shadow: 0 2px 7px #0008; }
+.peek img + img { left: 2.7rem; rotate: 6deg; }
 .extras { display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; }
 .extras label { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; cursor: pointer; }
 .extras input { width: 1.3rem; height: 1.3rem; accent-color: var(--gold); }
-.sit .go { justify-self: start; }
+.last { padding: 0 var(--side) 4rem; display: grid; gap: 1.4rem; justify-items: start; }
+
+/* from here on, the cloth */
+#root:has(main:not([data-stage='sit'])) { background: radial-gradient(120% 80% at 50% 45%, #6d3a79, var(--plum) 45%, #2a1040); }
+#root:has(main:not([data-stage='sit'])) :is(header, footer) { background: var(--night); }
+.opposite { width: clamp(8rem, 24vh, 14rem); margin: 0 auto 1rem; border-radius: 50%; }
 
 /* the shuffle */
-.shuffle { text-align: center; padding-top: 4vh; }
-.pile { display: inline-block; margin-top: 2rem; background: none; border: 0; touch-action: none; user-select: none; -webkit-touch-callout: none; }
+.shuffle { text-align: center; }
+.pile { display: inline-block; margin-top: 1.4rem; background: none; border: 0; touch-action: none; user-select: none; -webkit-touch-callout: none; }
 .heap { position: relative; display: block; width: 11rem; height: 17.5rem; margin: 0 auto; }
 .heap img { position: absolute; inset: 0; top: calc(var(--k, 0) * -2px); width: 11rem; box-shadow: 0 2px 6px #0008; }
 .heap img:nth-child(2) { --k: 1; } .heap img:nth-child(3) { --k: 2; } .heap img:nth-child(4) { --k: 3; }
@@ -119,8 +140,10 @@ main[data-stage='pick'] .board:is([data-places='5'], [data-places='10']) .label 
 .verdict { font: 400 1.9rem/1.2 var(--disp); color: var(--gold); margin-top: 1.2rem; }
 .reader { border-top: 1px solid var(--line); padding-top: 1.4rem; font-size: 1.45rem; line-height: 1.35; display: grid; gap: 0.7rem; }
 .reader > * { animation: say 0.6s ease-out backwards; }
-.reader > :nth-child(2) { animation-delay: 1.1s; } .reader > :nth-child(3) { animation-delay: 2.9s; } .reader > :nth-child(4) { animation-delay: 4.7s; }
+.reader > :nth-child(3) { animation-delay: 1.1s; } .reader > :nth-child(4) { animation-delay: 2.9s; } .reader > :nth-child(5) { animation-delay: 4.7s; }
 @keyframes say { from { opacity: 0; transform: translateY(0.4rem); } }
+.reader .face { width: 9rem; border-radius: 50%; }
+.reader { padding-top: 1.6rem; }
 .sum { display: grid; grid-template-columns: 5rem 1fr; gap: 1.1rem; align-items: center; }
 .sum img { width: 100%; }
 .sum strong { color: var(--gold); font-weight: 700; }
@@ -128,7 +151,15 @@ main[data-stage='pick'] .board:is([data-places='5'], [data-places='10']) .label 
 .ask button[aria-pressed='true'] { border-color: var(--gold); color: var(--gold); }
 
 @media (max-width: 60rem) { main[data-stage='read'] .table { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 52rem) {
+  .seat > img { height: 24rem; object-position: 82% 40%; }
+  .mind { position: static; width: auto; padding: 1.4rem var(--side) 2.2rem; }
+}
 @media (max-width: 34rem) {
+  .readers { grid-template-columns: 1fr; gap: 1rem; }
+  .readers label { grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1rem; }
+  .readers img { aspect-ratio: 1; }
+  .reader .face { width: 7rem; }
   main { padding: 1.2rem 1rem 2rem; }
   .places { --under: 2.8rem; }
   .label { font-size: 0.9rem; margin: 0 -0.3rem; }

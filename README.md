@@ -8,7 +8,7 @@ It grew out of [ARCANON for the Atari 2600](https://arcanon-2600.retroverse.stud
 
 **[Sit down at the table](https://arcanon.retroverse.studio/)**
 
-**Status, 2026-12-25:** the first table. The cards are the cartridge's. A painted pack is on trial: three cards in three looks are in [`art/`](art/README.md).
+**Status, 2026-12-25:** the table and the welcome page are up. A pack of our own, in the look of linocuts, is being painted. The cartridge's picture stands in for any card that is not finished.
 
 ## What it does
 
@@ -27,10 +27,10 @@ You need [Node](https://nodejs.org/) 20 or later and [pnpm](https://pnpm.io/).
 pnpm install
 pnpm dev        # then open the address it prints
 pnpm test
-pnpm build
+pnpm site       # the welcome page and the table together, in site/
 ```
 
-`src/core/` holds the rules, with nothing of the screen in them: the spreads, the shuffle, the readings, the reader and the links. `src/ui/` is the table. `tools/words.py` brings the words over from the cartridge's own files, if `arcanon-2600` is in the folder beside this one.
+`src/core/` holds the rules, with nothing of the screen in them: the spreads, the shuffle, the readings, the reader and the links. `src/ui/` is the table, and `welcome/` is the page at the front door. `tools/paint.py` holds what each linocut shows, `art/picked.json` says which paintings were chosen, and `tools/pack.py` trims and frames them. `tools/words.py` brings the words over from the cartridge's own files, if `arcanon-2600` is in the folder beside this one.
 
 ## Earlier work
 

@@ -19,3 +19,9 @@ How the big ARCANON came about: what was asked for, what was built, what was sen
 **Three looks.** The trial cards were the Fool, the Star and the Three of Cups, in gouache, linocut and cut paper. The last was there to see whether the model could count. It could, mostly: of six, one had two cups. The Star was asked for with two jugs and got one, every time.
 
 **On the web the same evening.** Michael set up the address. The first check on GitHub failed, only because the shuffle's test asked for its dice one at a time and ran out of time there. They come 256 at a time now.
+
+**The linocut pack.** Michael chose the linocut look and asked for the whole pack. The scenes were written to match the readings: if the words mention a cat, there is a cat. The first painting of each card took about half a minute.
+
+**A front door.** There was none: the address led straight to the table. Michael asked for something more creative, with ASTRON and NUMERON as examples, and on seeing the table's plain form, "very boring". The new page is a fortune teller's tent at night, painted like the cards, with three real cards on the painted table to turn over. The table got the same paintings, the readers got faces, and the cards now lie on a violet cloth.
+
+The page was first held back until all 78 cards were ready. It went up with 34 instead, and the cartridge's pictures standing in for the rest.

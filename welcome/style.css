@@ -1,0 +1,120 @@
+/* The welcome page: a linocut at night. The inks are the cards'. */
+:root {
+  --night: #020317; --violet: #3b1f5c; --plum: #5b2a66; --ink: #fbf0da; --soft: #cfc0df; --gold: #e3b344; --coral: #f27a66;
+  --disp: 'Marcellus', Palatino, serif; --body: 'Alegreya Sans', 'Trebuchet MS', sans-serif; --side: clamp(1.1rem, 5vw, 5rem);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.3rem/1.5 var(--body); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+h1, h2, h3 { font-family: var(--disp); font-weight: 400; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.08; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--gold); }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+.go, #again, #other { display: inline-flex; align-items: center; min-height: 48px; padding: 0.5rem 1.5rem; font-weight: 700; text-decoration: none; }
+.go { background: var(--gold); color: #1a1000; }
+.go:hover { background: var(--ink); }
+#again, #other { border: 2px solid var(--gold); color: var(--gold); }
+#again:hover, #other:hover { border-color: var(--ink); color: var(--ink); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.down { rotate: 180deg; }
+.dots { image-rendering: pixelated; }
+
+/* the visitor's chair. Everything on the painting is placed in parts of the painting. */
+.seat { position: relative; container-type: inline-size; }
+.scene { position: relative; overflow: hidden; aspect-ratio: var(--shape, 1568 / 830); }
+.paint { width: 100%; height: 100%; object-fit: cover; }
+.scene::after { content: ''; position: absolute; inset: auto 0 0; height: 14%; background: linear-gradient(transparent, var(--night)); pointer-events: none; }
+.hello { position: absolute; left: var(--side); top: 16.5cqi; width: min(36cqi, 38rem); display: grid; gap: 1.1rem; }
+h1 { font-size: clamp(3.4rem, 8.2cqi, 9rem); line-height: 0.9; letter-spacing: 0.02em; margin-left: -0.04em; }
+.big { font: 400 clamp(1.7rem, 2.7cqi, 2.9rem)/1.15 var(--disp); text-wrap: balance; }
+.spoken { display: grid; gap: 0.6rem; align-content: start; min-height: 12.5rem; }
+.spoken > * { animation: say 0.5s ease-out backwards; }
+.spoken > :nth-child(3) { animation-delay: 0.9s; }
+@keyframes say { from { opacity: 0; transform: translateY(0.4rem); } }
+.where { color: var(--gold); font-weight: 700; }
+.ways { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.dealt { position: absolute; left: var(--dx); top: var(--dy); width: var(--dw); z-index: 1; display: flex; justify-content: space-between; perspective: 70rem; }
+.card { width: 29%; aspect-ratio: 560 / 827; animation: land 0.5s calc(0.5s + var(--i) * 0.18s) ease-out backwards; }
+.card:nth-child(1) { rotate: -4deg; } .card:nth-child(2) { translate: 0 5%; } .card:nth-child(3) { rotate: 4deg; }
+@keyframes land { from { transform: translateY(-9rem) rotate(20deg); opacity: 0; } }
+.turn { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.3, 0, 0.2, 1); }
+.turn img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; box-shadow: 0 0.3rem 0.9rem #0009; }
+.turn .face { transform: rotateY(180deg); }
+.turn .face.down { rotate: none; transform: rotateY(180deg) rotate(180deg); }
+.up .turn { transform: rotateY(180deg); }
+.card:not(.up):hover .turn { transform: translateY(-6%); }
+.flame { position: absolute; width: 16%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, #ffd97a66, transparent); mix-blend-mode: screen; pointer-events: none; animation: flicker 3.1s ease-in-out infinite; }
+.flame.one { left: var(--ax); top: var(--ay); } .flame.two { left: var(--bx); top: var(--by); animation-duration: 2.3s; }
+@keyframes flicker { 0%, 100% { opacity: 0.8; scale: 1; } 30% { opacity: 1; scale: 1.12; } 55% { opacity: 0.6; scale: 0.95; } 70% { opacity: 0.95; scale: 1.06; } }
+
+main section { padding: clamp(3.5rem, 8vw, 7rem) var(--side); }
+
+/* the pack */
+.pack > p { max-width: 40rem; color: var(--soft); margin-top: 0.8rem; }
+.strip { display: flex; gap: 0.9rem; margin: 2.2rem calc(-1 * var(--side)) 0; padding: 1.6rem var(--side); overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--plum) transparent; }
+.strip button { flex: none; width: clamp(8.5rem, 15vw, 14rem); transition: transform 0.25s; }
+.strip button:hover, .strip .held { transform: translateY(-1rem); }
+.strip .held { outline: 3px solid var(--gold); outline-offset: 4px; }
+.pack > .heard { font: 400 clamp(1.4rem, 2.6vw, 2rem)/1.25 var(--disp); color: var(--ink); min-height: 3.8rem; max-width: 60rem; }
+.heard b { font-weight: 400; color: var(--gold); margin-right: 0.4em; }
+
+/* the readers, on the table's cloth */
+.readers { background: var(--plum); }
+.sample { display: flex; gap: 0.9rem; margin: 2rem 0; }
+.sample img { width: clamp(4.6rem, 9vw, 7.5rem); }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.2rem, 3vw, 3rem); margin-bottom: 2.4rem; }
+figure { margin: 0; }
+figure img { width: 100%; }
+figcaption { font: 400 2rem/1.2 var(--disp); color: var(--gold); margin-top: 1rem; }
+blockquote { margin: 0.3rem 0 0; line-height: 1.4; min-height: 8.4em; }
+
+/* the spreads */
+.spreads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5rem 2.5rem; margin-top: 2.8rem; }
+.spreads > div { display: grid; grid-template-rows: 13rem auto 1fr; }
+.spreads h3 { font-size: 1.7rem; margin-top: 1.1rem; }
+.spreads p { color: var(--soft); line-height: 1.35; }
+.mini { --w: min(3.4rem, calc(13rem / var(--rows) / 1.65)); --h: calc(var(--w) * 1.476); position: relative; align-self: end; width: calc(var(--w) * 1.16 * var(--cols)); height: calc(var(--h) * 1.1 * var(--rows)); }
+.mini i { position: absolute; left: calc(var(--x) * var(--w) * 1.16); top: calc(var(--y) * var(--h) * 1.1); width: var(--w); height: var(--h); background: url('/app/cards/linocut/small/card-back.webp') center / cover; }
+.mini .across { rotate: 90deg; }
+
+/* the Atari's */
+.twice { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; background: var(--coral); color: #1d0d2e; }
+.twice a { color: #1d0d2e; font-weight: 700; }
+.twice p { margin-top: 1rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.pair img { width: 100%; aspect-ratio: 560 / 827; object-fit: cover; }
+
+.plain { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 7vw, 7rem); }
+.plain h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+.plain p { margin-top: 0.9rem; color: var(--soft); max-width: 34rem; }
+
+.wagon { position: relative; }
+.wagon img { width: 100%; }
+.wagon p { position: absolute; left: var(--side); bottom: 15%; display: grid; gap: 1.2rem; justify-items: start; }
+.wagon b { font: 400 clamp(2rem, 5vw, 4.4rem)/1 var(--disp); }
+.small { padding: 2.2rem var(--side) 3rem; font-size: 1.1rem; color: var(--soft); display: grid; gap: 0.5rem; }
+.small p { max-width: 58rem; }
+
+.seat { --dx: 51%; --dy: 67%; --dw: 36%; --ax: 54.7%; --ay: 47%; --bx: 87%; --by: 47%; }
+@media (max-width: 52rem) {
+  .seat { --shape: 1 / 1; --dx: 14%; --dy: 67%; --dw: 72%; --ax: 24%; --ay: 47%; --bx: 85%; --by: 47%; }
+  .hello { position: static; width: auto; padding: 0.6rem var(--side) 0; }
+  h1 { font-size: 17cqi; }
+  .spoken { min-height: 10rem; }
+  .three { grid-template-columns: 1fr; gap: 1.8rem; }
+  figure { display: grid; grid-template-columns: 8rem 1fr; gap: 0 1.1rem; align-items: start; }
+  figure img { grid-row: span 2; }
+  figcaption { margin: 0; font-size: 1.6rem; }
+  blockquote { min-height: 7em; }
+  .spreads { grid-template-columns: 1fr; gap: 1.8rem; }
+  .spreads > div { grid-template: auto 1fr / 9rem 1fr; column-gap: 1.2rem; align-items: center; }
+  .spreads h3 { margin: 0; align-self: end; } .spreads p { align-self: start; }
+  .mini { --w: min(2.3rem, calc(9rem / var(--rows) / 1.65)); grid-row: span 2; align-self: center; }
+  .twice, .plain { grid-template-columns: 1fr; }
+  .wagon p { position: static; padding: 1.4rem var(--side) 0; }
+  .wagon img { aspect-ratio: 1.15; object-fit: cover; object-position: 78% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

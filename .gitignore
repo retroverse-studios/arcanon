@@ -10,3 +10,9 @@ __pycache__/
 
 # the full record of each session, kept on Michael's machine
 journal-raw/
+
+# the pictures as they were painted, 120 MB of them
+art/raw/
+
+# the welcome page and the table, built together
+site/
