@@ -8,6 +8,7 @@ ARCANON is made with the help of generative AI models. This page says what they 
 - **The code.** Wrote the rules, the shuffle and the web page.
 - **The words.** Wrote the 780 readings and the three readers' lines, for the cartridge first. They are used here as they are.
 - **The pictures.** Drew the 78 cards, as shapes and dots in a Python program, for the cartridge.
+- **Trials for a painted pack.** Wrote the prompts, and an image model painted three cards in three looks: [`art/README.md`](art/README.md) has the words it was given.
 - **The tests.** Wrote them, and ran them.
 
 ## What I did

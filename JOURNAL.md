@@ -15,3 +15,7 @@ How the big ARCANON came about: what was asked for, what was built, what was sen
 - The Celtic Cross's last card is "what will come" in Waite's book. Nothing here predicts, so it is something to take away.
 - With ten cards, two court cards is about what you would expect, and the reader remarked on them nearly every time. It waits for four now.
 - In the first try the Celtic Cross was so tall that it pushed the fan off the bottom of the screen. The names of the places are left off while you pick.
+
+**Three looks.** The trial cards were the Fool, the Star and the Three of Cups, in gouache, linocut and cut paper. The last was there to see whether the model could count. It could, mostly: of six, one had two cups. The Star was asked for with two jugs and got one, every time.
+
+**On the web the same evening.** Michael set up the address. The first check on GitHub failed, only because the shuffle's test asked for its dice one at a time and ran out of time there. They come 256 at a time now.

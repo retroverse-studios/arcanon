@@ -1,0 +1,23 @@
+# The art
+
+The cards in `public/cards/cartridge/` are the Atari cartridge's own, drawn by a program: see [its art](https://github.com/retroverse-studios/arcanon-2600/tree/main/art).
+
+## Trials for a painted pack
+
+Three cards in three looks, side by side in `trials/looks.jpg`. Painted on 2026-12-25 with `flux-2-klein-4b` through `limn`, at 832 by 1216, and picked from two of each. The seeds, in the order Fool, Star, Three of Cups: gouache 11, 12, 11; linocut 11, 12, 12; cut paper 11, 11, 12.
+
+**The scenes**
+
+- **The Fool:** A cheerful young traveller in a feathered cap and a coral tunic, a small bundle on a stick over one shoulder, strides off the edge of a tall cliff while looking up at the sky, exactly one small white dog tugging at the back of the tunic, huge golden sun low behind, sea of cloud far below.
+- **The Star:** A person kneels at the edge of a still pool at night, seen from the side, wearing a long simple robe, pouring water from two jugs, one jug into the pool and one onto the grass, one enormous eight-pointed golden star overhead with seven small stars around it, hills on the horizon.
+- **Three of Cups:** Three friends of different ages dance in a ring in an orchard at harvest, each holding up one golden cup, exactly three cups in the picture, the three cups meeting in the middle above their heads, pumpkins and grapes at their feet, evening sky.
+
+**The looks**
+
+- **Gouache:** Painted 1980s video game box art, gouache on board, visible brush strokes, dramatic cinematic light, deep violet and warm gold palette with coral accents.
+- **Linocut:** Hand-pulled linocut print, bold carved lines and gouge marks, flat inks in only five colours: deep violet, midnight blue, warm gold, coral red and cream paper, slight misregistration.
+- **Cut paper:** Layered cut-paper theatre, many sheets of coloured card with soft shadows between them, lit from behind by a warm lamp, deep violet night colours with gold and coral, handmade, tactile.
+
+Each prompt ended: Tall upright picture filling the whole frame, one clear scene, simple strong shapes that read at a small size, no border, no text, no letters, no numbers.
+
+**What went wrong:** the Star has one jug and not two in all six. One Three of Cups had two cups. The linocuts put a paper edge round the picture, which could be trimmed or kept.

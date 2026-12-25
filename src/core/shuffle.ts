@@ -1,8 +1,13 @@
 import type { Dealt } from './reading';
 
 export type Roll = () => number;
-/** 32 bits from the browser's own dice, the ones it uses for secrets. */
-export const dice: Roll = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
+/** 32 bits from the browser's own dice, the ones it uses for secrets. Fetched 256 at a time: each is used once. */
+const cup = new Uint32Array(256);
+let left = 0;
+export const dice: Roll = () => {
+  if (!left) left = crypto.getRandomValues(cup).length;
+  return cup[--left]!;
+};
 
 /** A number below n, each as likely as any other: rolls that would favour the low ones are thrown away. */
 export function below(n: number, roll: Roll = dice): number {

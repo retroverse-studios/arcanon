@@ -6,7 +6,9 @@ The shuffle is fair. The meaning belongs to the tradition, and there is no scien
 
 It grew out of [ARCANON for the Atari 2600](https://arcanon-2600.retroverse.studio/), and it is a sibling of [NUMERON](https://numeron.retroverse.studio/) and [ASTRON](https://astron.retroverse.studio/).
 
-**Status, 2026-12-25:** the first table. It is not on the web yet.
+**[Sit down at the table](https://arcanon.retroverse.studio/)**
+
+**Status, 2026-12-25:** the first table. The cards are the cartridge's. A painted pack is on trial: three cards in three looks are in [`art/`](art/README.md).
 
 ## What it does
 
