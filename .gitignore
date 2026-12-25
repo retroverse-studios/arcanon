@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+
+# macOS droppings, and the AppleDouble files exFAT makes
+.DS_Store
+._*
+__pycache__/
+
+# the full record of each session, kept on Michael's machine
+journal-raw/
