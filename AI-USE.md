@@ -1,6 +1,6 @@
 # How AI was used
 
-ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the first table, the welcome page and the first linocut cards.
+ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the first table, the welcome page and the linocut pack.
 
 ## What generative AI models did
 
@@ -26,7 +26,7 @@ I am not an expert on tarot or on web pages.
 ## How the work is checked
 
 - I check the work by using it. I do not review the code line by line; the automated checks below do that job.
-- Every painted card is looked at before it goes in, and its cups, wands, swords or coins are counted. A model did the first counting. Cards that fail are painted again, or mended by a small program, [`tools/mend.py`](tools/mend.py), that covers a coin too many or copies a cup that is missing.
+- Every painted card is looked at before it goes in, and its cups, wands, swords or coins are counted. A model did the first counting. Cards that fail are painted again, or mended by a small program, [`tools/mend.py`](tools/mend.py), that covers a coin too many or copies a cup that is missing. 14 of the 78 were mended.
 - `pnpm test` compares 600 readings, and what the reader says of them, with the cartridge's own Python. It checks the links both ways, that every card has words for every place, and that a shuffle puts every card in every place as often as any other.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/arcanon/issues) or send a pull request.

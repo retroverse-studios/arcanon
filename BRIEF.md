@@ -16,17 +16,14 @@ A visit to a reader, in a browser, on a computer or a phone. You sit down, think
 - The Celtic Cross, which Michael saved for this version. The places use the cartridge's five kinds of reading. With ten cards down, the reader needs four people or three of a number before it remarks on them.
 - A link that holds a reading.
 - A welcome page at `arcanon.retroverse.studio`, where a fortune teller has three cards out ready to turn. The table is under `/app/`.
-- A choice of pack: linocut or Atari. Michael chose the linocut look.
+- A choice of pack: linocut or Atari. Michael chose the linocut look, and all 78 are done. The scenes are the old ones, told our own way.
 
 ## Next, *proposed*
 
-1. **The rest of the linocut pack** (agreed, under way). One style and one palette for all 78.
-   - Image models count badly, and a Seven of Cups needs seven cups. Every minor card is counted by eye. Where a model will not do it, the scene is painted without them and the cups are added by a program.
-   - The scenes are the old ones, told our own way. They do not copy another artist's cards.
-2. **A shelf of saved readings**, with the question and a note, as the cartridge's report page has. A printed report.
-3. **More readers.** ASTRON has ten storytellers, a pirate and a grandmother among them. Each needs about 74 lines here for the summing up.
-4. **More for each card**: light, truth and shadow, as NUMERON has, what is in the picture, its history, and where the traditions disagree. Words of its own for the Celtic Cross.
-5. **A reading written live** by a language model, only for somebody who brings their own key, with a plain note that the cards and question leave the computer.
-6. **A desktop version**, as the other two have.
+1. **A shelf of saved readings**, with the question and a note, as the cartridge's report page has. A printed report.
+2. **More readers.** ASTRON has ten storytellers, a pirate and a grandmother among them. Each needs about 74 lines here for the summing up.
+3. **More for each card**: light, truth and shadow, as NUMERON has, what is in the picture, its history, and where the traditions disagree. Words of its own for the Celtic Cross.
+4. **A reading written live** by a language model, only for somebody who brings their own key, with a plain note that the cards and question leave the computer.
+5. **A desktop version**, as the other two have.
 
 Not decided: whether to offer the 1909 cards beside our own. They would have to be scans of the first printing, and the name on the box is a trade mark.

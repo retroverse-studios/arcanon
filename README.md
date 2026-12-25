@@ -8,7 +8,9 @@ It grew out of [ARCANON for the Atari 2600](https://arcanon-2600.retroverse.stud
 
 **[Sit down at the table](https://arcanon.retroverse.studio/)**
 
-**Status, 2026-12-25:** the table and the welcome page are up. A pack of our own, in the look of linocuts, is being painted. The cartridge's picture stands in for any card that is not finished.
+**Status, 2026-12-25:** the table and the welcome page are up. So is a pack of our own, all 78 cards, in the look of linocuts. You can use the cartridge's cards instead.
+
+![The 78 cards, in the look of linocuts](art/linocut.jpg)
 
 ## What it does
 

@@ -162,6 +162,60 @@ def five_of_wands():
     save(26, a)
 
 
+def ten_of_wands():
+    a = load(31, 51)
+    for x, y, dx, dy in ((740, 610, 9, -2), (711, 695, 5, 9)):
+        yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
+        a[(xx - x) ** 2 + (yy - y) ** 2 < 16 ** 2] = (14, 10, 46)
+        r = 20
+        cover(a, (x + dx - r, y + dy - r, x + dx + r, y + dy + r), (640, 480, 740, 540), disc(x + dx, y + dy, r))
+    for x, y, r in ((750, 629, 11), (739, 591, 3)):
+        cover(a, (x - r, y - r, x + r, y + r), (640, 480, 740, 540), disc(x, y, r))
+    save(31, a, 51)
+
+
+def five_of_swords():
+    a = load(54, 43)
+    sword = lift(a, (566, 920, 786, 1124), [(576, 940), (590, 927), (628, 962), (672, 957), (694, 964), (692, 984), (666, 1002), (784, 1104), (774, 1120), (745, 1110), (640, 1026), (606, 1030), (589, 1014), (598, 999), (618, 995), (576, 956)], plain=(400, 1080, 440, 1110)).rotate(42, Image.BICUBIC, expand=True)
+    im = Image.fromarray(a)
+    im.paste(sword, (418 - sword.width // 2, 1072 - sword.height // 2), sword)
+    save(54, im, 43)
+
+
+def seven_of_swords():
+    """One sword had two blades."""
+    a = load(56)
+    k = Image.new("L", (a.shape[1], a.shape[0]), 0)
+    ImageDraw.Draw(k).polygon([(684, 780), (682, 850), (672, 910), (650, 975), (632, 960), (655, 880), (672, 782)], fill=255)
+    a[np.asarray(k) > 0] = (14, 10, 46)
+    save(56, a)
+
+
+def eight_of_swords():
+    a = load(57, 53)
+    sword = Image.fromarray(a).convert("RGBA")
+    k = Image.new("L", sword.size, 0)
+    d = ImageDraw.Draw(k)
+    d.ellipse((107, 414, 133, 441), fill=255)
+    d.polygon([(112, 432), (128, 432), (129, 493), (145, 492), (147, 500), (133, 505), (133, 890), (120, 945), (107, 890), (107, 505), (93, 500), (95, 492), (111, 493)], fill=255)
+    sword.putalpha(k.filter(ImageFilter.MinFilter(3)))
+    sword = sword.crop((88, 410, 152, 950))
+    im = Image.fromarray(a)
+    for x in 160, 594:
+        im.paste(sword, (x - 32, 410 + 48), sword)
+    save(57, im, 53)
+
+
+def ten_of_swords():
+    """A hard black sky, in the pack's violet."""
+    a = load(59)
+    rng = np.random.default_rng(1)
+    dark = (a.max(2) < 34) & (np.mgrid[:a.shape[0], :a.shape[1]][0] < 420)
+    a[dark] = np.clip(np.array([61, 33, 82]) + rng.normal(0, 4, (int(dark.sum()), 1)), 0, 255)
+    save(59, a)
+
+
 if __name__ == "__main__":
     three_of_pentacles(), five_of_pentacles(), nine_of_swords(), nine_of_cups()
     five_of_cups(), eight_of_cups(), ten_of_cups(), six_of_pentacles(), five_of_wands()
+    ten_of_wands(), five_of_swords(), seven_of_swords(), eight_of_swords(), ten_of_swords()

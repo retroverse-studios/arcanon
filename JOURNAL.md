@@ -27,3 +27,5 @@ How the big ARCANON came about: what was asked for, what was built, what was sen
 The page was first held back until all 78 cards were ready. It went up with 34 instead, and the cartridge's pictures standing in for the rest.
 
 **Counting.** The first pass got the easy cards right and most of the crowded ones wrong: six swords for the Nine, eleven coins for the Ten. The Ten of Swords had exactly ten. Four were so nearly right that a small program mended them. Two cups short of nine, the innkeeper on the Nine of Cups was given one at each end of the bench, and suits it. The rest had their scenes written again, saying where things stand and not only how many.
+
+**The whole pack, the same night.** After three rounds of painting all 78 cards were in, 14 of them mended. Looking closely mattered: a Five of Wands that had passed at a glance had six sticks, and a Ten of Wands had thirteen. The Five of Wands has four people where its words say five.
