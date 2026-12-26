@@ -37,3 +37,9 @@ The page was first held back until all 78 cards were ready. It went up with 34 i
 **A name and a pack to print.** He asked whether "linocut" means anything. It does, a picture cut into lino and printed, but it says how the cards were made and is no name for a pack. The pack is now called Sideshow. The sheets are laid out as the cartridge's are. The last card sends people to the site with cards they have dealt themselves, and the site had no way to take them, so that was added.
 
 **A pack for each reader.** His idea: three readers, three packs. Samples in four looks were started the same day.
+
+**Three looks for three readers.** Michael kept the linocuts for the cheeky reader and chose storybook paint for the warm one and gold ink for the mysterious one. They are called Kitchen Table and Small Hours. The scenes are the same in all three, so a cat in the reading is still a cat on the card.
+
+156 more paintings took most of a day, and then the counting began. The model can paint a rainbow and a family dancing under it, and cannot put ten cups on the rainbow. 33 of the new cards were mended with copies of things in the same picture. In both packs the innkeeper on the Nine of Cups has the cups that would not fit on his shelf standing on the bench beside him. The Ten of Wands had seventeen logs in one pack and thirteen in the other.
+
+Each reader starts with their own pack, and any pack can be used with any reader, even with the cards already on the table.

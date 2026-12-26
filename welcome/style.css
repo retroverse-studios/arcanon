@@ -63,8 +63,13 @@ main section { padding: clamp(3.5rem, 8vw, 7rem) var(--side); }
 
 /* the readers, on the table's cloth */
 .readers { background: var(--plum); }
-.sample { display: flex; gap: 0.9rem; margin: 2rem 0; }
-.sample img { width: clamp(4.6rem, 9vw, 7.5rem); }
+.sample { display: flex; gap: 0.6rem; margin: 0.8rem 0 1.2rem; }
+.sample img { width: calc((100% - 1.2rem) / 3); max-width: 8rem; height: auto; }
+.choose { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+.choose button { text-align: left; border: 2px solid var(--line, #8a5b96); padding: 0.6rem 1.2rem; min-height: 44px; }
+.choose button:hover { border-color: var(--gold); }
+.choose button b { display: block; font: 400 1.4rem/1.2 var(--disp); }
+.choose button[aria-pressed='true'] { border-color: var(--gold); color: var(--gold); }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.2rem, 3vw, 3rem); margin-bottom: 2.4rem; }
 figure { margin: 0; }
 figure img { width: 100%; }

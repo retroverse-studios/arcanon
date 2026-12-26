@@ -10,6 +10,12 @@ The welcome page's pictures are cut by `tools/welcome.py`: the tent (seed 11), t
 
 **What went wrong:** one line of the prompt said what people wear, and the model took it as an order for people. Seven of them stood under the Wheel of Fortune. The line is gone. Counting is as hard as expected: the first Nine of Cups had seven cups, and a boy was given three arms to reach the fourth cup.
 
+## Kitchen Table and Small Hours
+
+Painted on 2026-12-26 with the same model and the same scenes, in two more looks: storybook paint and gold ink on black. Their words are in `LOOKS` in [`tools/paint.py`](../tools/paint.py), and both are in `picked.json`. The samples the looks were chosen from are in `trials/readers.jpg`.
+
+**What went wrong:** "a brick red tunic" was painted with bricks on it, so it is rust red now. "Lamplight" brought a street lamp. Asked for more and more careful counts, the model gave the Eight of Cups six cups five times out of five. Black turned out to be the kindest ground to mend on, because a cup can be cut out by its brightness alone.
+
 ## Trials for a painted pack
 
 Three cards in three looks, side by side in `trials/looks.jpg`. Painted on 2026-12-25 with `flux-2-klein-4b` through `limn`, at 832 by 1216, and picked from two of each. The seeds, in the order Fool, Star, Three of Cups: gouache 11, 12, 11; linocut 11, 12, 12; cut paper 11, 11, 12.

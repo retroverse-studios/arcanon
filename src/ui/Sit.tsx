@@ -1,14 +1,15 @@
 import type { CSSProperties } from 'react';
 import { VOICES } from '../core/reading';
 import { ORDER, SPREADS } from '../core/spreads';
-import { DECKS, portrait } from './decks';
+import { DECKS, deckFor, portrait } from './decks';
 
-export interface Wishes { asked: string; spread: number; voice: number; all: boolean; turned: boolean; deck: number }
+export interface Wishes { asked: string; spread: number; voice: number; all: boolean; turned: boolean; deck: string }
 const MANNER = ['So many sticks. Somebody has plans.', 'All upside down. Never mind. So are bats.', 'The cards disagree. One of them is smiling.'];
 
 /** Before the cards: a question, a spread and somebody to read for you. */
 export function Sit({ wishes, onChange, onReady, onOwn }: { wishes: Wishes; onChange: (w: Wishes) => void; onReady: () => void; onOwn: () => void }) {
   const set = (w: Partial<Wishes>) => onChange({ ...wishes, ...w });
+  const deck = deckFor(wishes.deck, wishes.voice), packs = [{ ...deckFor('', wishes.voice), id: '', name: `${VOICES[wishes.voice]}’s own`, about: '' }, ...DECKS];
   return (
     <form className="sit" onSubmit={(e) => { e.preventDefault(); onReady(); }}>
       <div className="seat">
@@ -38,7 +39,7 @@ export function Sit({ wishes, onChange, onReady, onOwn }: { wishes: Wishes; onCh
         <div className="spreads">
           {ORDER.map((id) => {
             const s = SPREADS[id]!, top = Math.min(...s.places.map((p) => p.y));
-            const size = { '--cols': Math.max(...s.places.map((p) => p.x)) + 1, '--rows': Math.max(...s.places.map((p) => p.y)) - top + 1, '--back': `url(${new URL(DECKS[wishes.deck]!.back, document.baseURI)})` } as CSSProperties;
+            const size = { '--cols': Math.max(...s.places.map((p) => p.x)) + 1, '--rows': Math.max(...s.places.map((p) => p.y)) - top + 1, '--back': `url(${new URL(deck.back, document.baseURI)})` } as CSSProperties;
             return (
               <label key={id} className="spread">
                 <input type="radio" name="spread" checked={wishes.spread === id} onChange={() => set({ spread: id })} />
@@ -54,15 +55,15 @@ export function Sit({ wishes, onChange, onReady, onOwn }: { wishes: Wishes; onCh
       <fieldset>
         <legend>Which pack</legend>
         <div className="packs">
-          {DECKS.map((d, i) => (
+          {packs.map((d) => (
             <label key={d.id}>
-              <input type="radio" name="pack" checked={wishes.deck === i} onChange={() => set({ deck: i })} />
+              <input type="radio" name="pack" checked={wishes.deck === d.id} onChange={() => set({ deck: d.id })} />
               <span className="peek" aria-hidden="true">{[17, 0].map((c) => <img key={c} src={d.face(c)} alt="" className={d.dots ? 'dots' : ''} />)}</span>
-              <span><b>{d.name}</b>{d.about}</span>
+              <span><b>{d.name}</b>{d.about || `They bring the ${deckFor('', wishes.voice).name} cards`}</span>
             </label>
           ))}
         </div>
-        <p className="toprint">Print the {DECKS[wishes.deck]!.name} pack and cut it out: <a href={DECKS[wishes.deck]!.print + '-a4.pdf'}>A4</a> or <a href={DECKS[wishes.deck]!.print + '-letter.pdf'}>US Letter</a> (PDF). All 78 cards, with backs.</p>
+        <p className="toprint">Print the {deck.name} pack and cut it out: <a href={deck.print + '-a4.pdf'}>A4</a> or <a href={deck.print + '-letter.pdf'}>US Letter</a> (PDF). All 78 cards, with backs.</p>
       </fieldset>
       <div className="last">
         <div className="extras">

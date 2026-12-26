@@ -7,7 +7,7 @@ import type { Deck } from './decks';
 export const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** The readings kept in this browser. */
-export function Shelf({ list, deck, onList, onOpen }: { list: Saved[]; deck: Deck; onList: (l: Saved[]) => void; onOpen: (r: Saved) => void }) {
+export function Shelf({ list, deck: deckOf, onList, onOpen }: { list: Saved[]; deck: (voice: number) => Deck; onList: (l: Saved[]) => void; onOpen: (r: Saved) => void }) {
   const [note, setNote] = useState(''), [gone, setGone] = useState<{ r: Saved; at: number } | null>(null), file = useRef<HTMLInputElement>(null);
   const attempt = (f: () => void) => { try { f(); } catch { setNote('This browser would not change what it has stored. Nothing was changed.'); } };
   const save = () => {
@@ -33,7 +33,7 @@ export function Shelf({ list, deck, onList, onOpen }: { list: Saved[]; deck: Dec
       {list.length === 0 && <p>Nothing saved yet. You can save a reading once all its cards are turned over.</p>}
       <ul>
         {list.map((r, at) => {
-          const g = fromDigits(r.cards)!, names = g.cards.map((c) => CARDS[c.card] + (c.down ? ', upside down' : '')).join('; ');
+          const g = fromDigits(r.cards)!, deck = deckOf(g.voice), names = g.cards.map((c) => CARDS[c.card] + (c.down ? ', upside down' : '')).join('; ');
           return (
             <li key={r.id}>
               <button type="button" className="open" onClick={() => onOpen(r)}>

@@ -148,6 +148,7 @@ main[data-stage='pick'] .board:is([data-places='5'], [data-places='10']) .label 
 .sum img { width: 100%; }
 .sum strong { color: var(--gold); font-weight: 700; }
 .ask, .after { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#same { width: 100%; color: var(--soft); }
 .ask button[aria-pressed='true'] { border-color: var(--gold); color: var(--gold); }
 
 /* cards from a real pack */

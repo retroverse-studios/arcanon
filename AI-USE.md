@@ -1,6 +1,6 @@
 # How AI was used
 
-ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the first table, the welcome page and the linocut pack.
+ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-26: the table, the welcome page, saved readings and three packs of cards.
 
 ## What generative AI models did
 
@@ -8,13 +8,13 @@ ARCANON is made with the help of generative AI models. This page says what they 
 - **The code.** Wrote the rules, the shuffle and the web page.
 - **The words.** Wrote the 780 readings and the three readers' lines, for the cartridge first. They are used here as they are.
 - **The pictures.** Drew the 78 cards, as shapes and dots in a Python program, for the cartridge.
-- **The linocut pack.** Wrote what each card shows, and an image model painted them. The words it was given are in [`tools/paint.py`](tools/paint.py). They look like linocuts, and no lino was cut. The trials, in three looks, are in [`art/README.md`](art/README.md).
+- **The three packs.** Wrote what each card shows, and an image model painted them. The words it was given are in [`tools/paint.py`](tools/paint.py). One pack looks like linocuts and one like gold ink, and no lino was cut and no ink was used. The trials, in three looks, are in [`art/README.md`](art/README.md).
 - **The welcome page.** Wrote it, and an image model painted the tent, the caravan and the three readers' portraits.
 - **The tests.** Wrote them, and ran them.
 
 ## What I did
 
-I asked for a bigger web version of the cartridge, as NUMERON and ASTRON have, for the Celtic Cross to be saved for it, and for a reading that feels like a visit to a reader. I found some of the earlier programs, and asked for their ideas to be looked at. I asked for original cards, painted with an image model, and for this project to be public from its first day. I chose the linocut look from the three on trial, and sent the first front page back as boring.
+I asked for a bigger web version of the cartridge, as NUMERON and ASTRON have, for the Celtic Cross to be saved for it, and for a reading that feels like a visit to a reader. I found some of the earlier programs, and asked for their ideas to be looked at. I asked for original cards, painted with an image model, and for this project to be public from its first day. I chose the linocut look from the three on trial, asked for a pack for each reader, and chose storybook paint and gold ink for the other two. I sent the first front page back as boring.
 
 I am not an expert on tarot or on web pages.
 
@@ -26,7 +26,7 @@ I am not an expert on tarot or on web pages.
 ## How the work is checked
 
 - I check the work by using it. I do not review the code line by line; the automated checks below do that job.
-- Every painted card is looked at before it goes in, and its cups, wands, swords or coins are counted. A model did the first counting. Cards that fail are painted again, or mended by a small program, [`tools/mend.py`](tools/mend.py), that covers a coin too many or copies a cup that is missing. 14 of the 78 were mended. A program lays them out on sheets to print.
+- Every painted card is looked at before it goes in, and its cups, wands, swords or coins are counted. A model did the first counting. Cards that fail are painted again, or mended by a small program, [`tools/mend.py`](tools/mend.py), that covers a coin too many or copies a cup that is missing. 14 were mended in Sideshow, 12 in Kitchen Table and 21 in Small Hours. A program lays them out on sheets to print.
 - `pnpm test` compares 600 readings, and what the reader says of them, with the cartridge's own Python. It checks the links both ways, that every card has words for every place, and that a shuffle puts every card in every place as often as any other.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/arcanon/issues) or send a pull request.

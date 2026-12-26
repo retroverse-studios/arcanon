@@ -8,11 +8,15 @@ It grew out of [ARCANON for the Atari 2600](https://arcanon-2600.retroverse.stud
 
 **[Sit down at the table](https://arcanon.retroverse.studio/)**
 
-**Status, 2026-12-25:** the table and the welcome page are up. So is a pack of our own, all 78 cards, in the look of linocuts. You can use the cartridge's cards instead. The linocut pack is called Sideshow, and there are sheets of it to [print and cut out](public/print/). Lay your own cards out and the table will read them.
+**Status, 2026-12-26:** the table and the welcome page are up. Each of the three readers has a pack of their own, all 78 cards: Sideshow, in the look of linocuts, for the cheeky one, Kitchen Table, in storybook paint, for the warm one, and Small Hours, in gold ink on black, for the mysterious one. You can use any pack with any reader, or the cartridge's cards instead. There are sheets of all three to [print and cut out](public/print/). Lay your own cards out and the table will read them.
 
 Readings can be saved, with the question and a note. They stay in the browser's own storage on that device. There is no server and no account.
 
-![The 78 cards, in the look of linocuts](art/linocut.jpg)
+![Sideshow: the 78 cards, in the look of linocuts](art/linocut.jpg)
+
+![Kitchen Table: the 78 cards, in storybook paint](art/kitchen-table.jpg)
+
+![Small Hours: the 78 cards, in gold ink on black](art/small-hours.jpg)
 
 ## What it does
 
@@ -34,7 +38,7 @@ pnpm test
 pnpm site       # the welcome page and the table together, in site/
 ```
 
-`src/core/` holds the rules, with nothing of the screen in them: the spreads, the shuffle, the readings, the reader and the links. `src/ui/` is the table, and `welcome/` is the page at the front door. `tools/paint.py` holds what each linocut shows, `art/picked.json` says which paintings were chosen, and `tools/pack.py` trims and frames them. `tools/words.py` brings the words over from the cartridge's own files, if `arcanon-2600` is in the folder beside this one.
+`src/core/` holds the rules, with nothing of the screen in them: the spreads, the shuffle, the readings, the reader and the links. `src/ui/` is the table, and `welcome/` is the page at the front door. `tools/paint.py` holds what each card shows and the look of each pack, `art/picked.json` says which paintings were chosen, and `tools/pack.py` trims and frames them. `tools/words.py` brings the words over from the cartridge's own files, if `arcanon-2600` is in the folder beside this one.
 
 ## Earlier work
 

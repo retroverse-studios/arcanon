@@ -1,10 +1,14 @@
-"""The linocut pack: what each card shows, and the painting of it.
+"""The packs: what each card shows, and the painting of it.
 
-    python3 tools/paint.py [--seed 21] [--out art/raw] [CARD ...]
+    python3 tools/paint.py [--pack linocut] [--seed 21] [--out art/raw] [CARD ...]
 
 A card is its number, 0 to 77, or "back". With none given it paints every card
 that is not in OUT yet. `limn` sends the words to an image model. tools/pack.py
-then trims the pictures and makes public/cards/linocut/.
+then trims the pictures and makes public/cards/PACK/.
+
+There is a pack for each reader: linocut (Sideshow, the cheeky one), kitchen
+(Kitchen Table, the warm one) and hours (Small Hours, the mysterious one). They
+show the same scenes.
 
 The scenes are the old ones, told our own way, and they match the readings: if
 the words mention a cat, there is a cat. Models count badly, so a card with
@@ -18,6 +22,22 @@ SKY = {"major": "deep violet night sky", "wands": "warm coral red sky", "cups": 
 LOOK = ("Hand-pulled linocut print, bold carved lines and gouge marks, flat inks in only five colours: deep violet, midnight blue, warm gold, coral red and cream paper. "
         "{sky}. {folk}One clear scene with only what is described and nothing added, large simple shapes that read at a small size, "
         "tall upright print with a plain cream paper margin all round. No text, no letters, no numbers, no signature.")
+
+# The packs that fill the card to its edges, with a colour of their own for each suit.
+FULL = "{folk}One clear scene with only what is described and nothing added, large simple shapes that read at a small size, tall upright picture, the painted background fills the whole frame to every edge. No border, no white background, no text, no letters, no numbers, no signature."
+LOOKS = {
+    "linocut": (LOOK, SKY, {}),
+    "kitchen": ("Warm painted storybook illustration in gouache, soft round shapes, visible brush strokes, gentle golden light, colours of honey, apricot, rust red, moss green and cream. {sky}. " + FULL,
+                {"major": "dusky plum and rose evening sky", "wands": "glowing apricot sunset sky", "cups": "soft blue evening sky", "swords": "pale misty green-grey sky", "pentacles": "honey gold harvest sky"},
+                {"coral red": "rust red", "coral": "rust red"}),
+    "hours": ("Fine gold ink drawing on black paper, delicate engraved lines and tiny dots, plain black reaching all four edges of the picture, touches of silver, moonlit, secret and elegant. Everything is black, gold, silver and one wash of colour: {sky}. " + FULL,
+              {"major": "deep violet", "wands": "deep ember red", "cups": "deep teal", "swords": "cold steel blue", "pentacles": "deep moss green"},
+              {"coral red": "silver", "coral": "dark", "golden sun": "gold sun"}),
+}
+BACKS = {
+    "kitchen": "A symmetrical playing card back pattern like a painted plate and tablecloth, one big eight-petalled flower in the middle, leaves, teacups and little hearts around it in rings, a warm red cloth behind reaching every edge, no people",
+    "hours": "A symmetrical playing card back pattern, one large open eye inside an eight-pointed star filling the middle, long fine rays and dotted circles spreading to every edge, phases of the moon around it, moths in the corners, no people",
+}
 
 SCENES = {
     # the 22
@@ -116,32 +136,39 @@ def suit(card):
 NOBODY = {10, 18, 22, 29, 36, 50, 52, 64, "back"}
 
 
-def words(card):
-    sky = SKY[suit(card)]
+def words(card, pack="linocut"):
+    look, skies, instead = LOOKS[pack]
+    sky, scene = skies[suit(card)], BACKS.get(pack, SCENES["back"]) if card == "back" else SCENES[card]
+    for a, b in instead.items():
+        scene = scene.replace(a, b)
+    if card == "back" and pack == "kitchen":
+        sky = "the plate and the cloth seen from straight above, no sky"
     folk = "There are no people in the picture. " if card in NOBODY else "Timeless folk clothing. "
-    return f"{SCENES[card]}. {LOOK.format(sky=sky[0].upper() + sky[1:], folk=folk)}"
+    return f"{scene}. {look.format(sky=sky if pack == 'hours' else sky[0].upper() + sky[1:], folk=folk)}"
 
 
-def paint(card, seed, out):
+def paint(card, seed, out, pack):
     path = os.path.join(out, f"{card:02d}-{seed}.png" if card != "back" else f"back-{seed}.png")
     if os.path.exists(path):
         return
     t = time.time()
-    r = subprocess.run(["limn", "generate", words(card), "-m", MODEL, "-s", SIZE, "--seed", str(seed), "-o", path], capture_output=True, text=True, timeout=400)
-    print(card, seed, f"{time.time() - t:.0f} s", "" if r.returncode == 0 else "FAILED", flush=True)
+    r = subprocess.run(["limn", "generate", words(card, pack), "-m", MODEL, "-s", SIZE, "--seed", str(seed), "-o", path], capture_output=True, text=True, timeout=400)
+    print(pack, card, seed, f"{time.time() - t:.0f} s", "" if r.returncode == 0 else "FAILED", flush=True)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("cards", nargs="*")
     p.add_argument("--seed", type=int, default=21)
-    p.add_argument("--out", default=os.path.join(HERE, "art", "raw"))
+    p.add_argument("--pack", choices=LOOKS, default="linocut")
+    p.add_argument("--out")
     a = p.parse_args()
+    a.out = a.out or os.path.join(HERE, "art", "raw", "" if a.pack == "linocut" else a.pack)
     os.makedirs(a.out, exist_ok=True)
     for c in a.cards or SCENES:
         for go in range(3):                     # a busy server is asked again
             try:
-                paint(c if c == "back" else int(c), a.seed, a.out)
+                paint(c if c == "back" else int(c), a.seed, a.out, a.pack)
                 break
             except subprocess.TimeoutExpired:
                 print(c, "timed out", flush=True)

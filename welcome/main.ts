@@ -6,14 +6,14 @@ import type { Dealt, Reading } from '../src/core/reading';
 import { CARDS, VOICES, part, toDigits } from '../src/core/reading';
 import { below, shuffle } from '../src/core/shuffle';
 import { ORDER, SPREADS } from '../src/core/spreads';
-import { PAINTED } from '../src/ui/painted';
+import { DECKS, type Deck, deckFor } from '../src/ui/decks';
 import './style.css';
 
 /* The welcome page. It deals with the table's own shuffle, and says the table's own words. */
 const by = (id: string) => document.getElementById(id)!;
 const two = (n: number) => String(n).padStart(2, '0');
-const face = (n: number, small = false) => !PAINTED.has(n) ? `app/cards/cartridge/card-${two(n)}.png` : `app/cards/linocut/${small ? 'small/' : ''}card-${two(n)}.webp`;
-const BACK = 'app/cards/linocut/card-back.webp';
+const PACKS = DECKS.filter((d) => d.reader), own = (voice: number) => deckFor('', voice);
+const face = (d: Deck, n: number | 'back', small = false) => `app/cards/${d.id}/${small ? 'small/' : ''}card-${n === 'back' ? n : two(n)}.webp`;
 const THREE = 1;
 
 function make<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...kids: (Node | string)[]) {
@@ -27,11 +27,11 @@ const title = (c: Dealt) => CARDS[c.card] + (c.down ? ', upside down' : '');
 /* three cards on the reader's own table */
 const dealt = by('dealt'), spoken = by('spoken'), go = by('go') as HTMLAnchorElement, again = by('again') as HTMLButtonElement;
 function deal() {
-  const reading: Reading = { spread: THREE, voice: below(VOICES.length), cards: shuffle(CARDS.length, true).slice(0, 3) };
+  const reading: Reading = { spread: THREE, voice: below(VOICES.length), cards: shuffle(CARDS.length, true).slice(0, 3) }, deck = own(reading.voice);
   let left = 3;
   dealt.replaceChildren(...reading.cards.map((c, i) => {
-    const p = part(reading, i), front = make('img', { className: 'face' + (c.down ? ' down' : ''), alt: '', src: face(c.card), draggable: false });
-    const card = make('button', { type: 'button', className: 'card', ariaLabel: 'Turn a card' }, make('span', { className: 'turn' }, make('img', { className: 'back', alt: '', src: BACK, draggable: false }), front));
+    const p = part(reading, i), front = make('img', { className: 'face' + (c.down ? ' down' : ''), alt: '', src: face(deck, c.card), draggable: false });
+    const card = make('button', { type: 'button', className: 'card', ariaLabel: 'Turn a card' }, make('span', { className: 'turn' }, make('img', { className: 'back', alt: '', src: face(deck, 'back'), draggable: false }), front));
     card.style.setProperty('--i', String(i));
     card.onclick = () => {
       if (!card.classList.contains('up')) {
@@ -63,10 +63,11 @@ again.onclick = () => {
 deal();
 
 /* the pack, drifting past until somebody takes hold of it */
-const strip = by('strip'), heard = by('heard');
+const strip = by('strip'), heard = by('heard'), prints = by('prints');
+let shown = PACKS[0]!;
 const hear = (n: number) => say(heard, make('b', {}, CARDS[n]!), ' ' + part({ spread: 0, voice: 0, cards: [{ card: n, down: false }] }, 0).words);
 strip.append(...CARDS.map((name, n) => {
-  const b = make('button', { type: 'button', ariaLabel: name }, make('img', { src: face(n, true), alt: '', loading: 'lazy', width: 240, height: 354, draggable: false }));
+  const b = make('button', { type: 'button', ariaLabel: name }, make('img', { src: face(shown, n, true), alt: '', loading: 'lazy', width: 240, height: 354, draggable: false }));
   b.onclick = () => {
     strip.querySelector('.held')?.classList.remove('held');
     b.classList.add('held');
@@ -75,6 +76,20 @@ strip.append(...CARDS.map((name, n) => {
   };
   return b;
 }));
+const choose = by('choose');
+function show(d: Deck) {
+  shown = d;
+  strip.querySelectorAll('img').forEach((img, n) => { img.src = face(d, n, true); });
+  for (const b of choose.children) b.ariaPressed = String(b.id === 'pack-' + d.id);
+  const file = d.print.split('/').pop()!, sheet = (size: string, name: string) => make('a', { href: `app/print/${file}-${size}.pdf` }, name);
+  say(prints, `Print the ${d.name} pack and cut it out: `, sheet('a4', 'A4'), ' or ', sheet('letter', 'US Letter'), ' (PDF). Lay out your own cards, and the table will read those too.');
+}
+choose.append(...PACKS.map((d) => {
+  const b = make('button', { type: 'button', id: 'pack-' + d.id }, make('b', {}, d.name), d.about);
+  b.onclick = () => show(d);
+  return b;
+}));
+show(shown);
 let drifting = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, at = 0, last = 0;
 new IntersectionObserver(([e]) => { seen = e!.isIntersecting; if (seen) { last = 0; at = strip.scrollLeft; requestAnimationFrame(drift); } }).observe(strip);
 for (const e of ['pointerdown', 'wheel', 'keydown', 'focusin']) strip.addEventListener(e, () => { drifting = false; }, { passive: true });
@@ -85,18 +100,17 @@ function drift(now: number) {
   requestAnimationFrame(drift);
 }
 hear(0);
-if (PAINTED.size < CARDS.length) by('still').textContent = `${PAINTED.size} are printed so far. The cartridge’s pictures stand in for the rest.`;
 
 /* what each reader makes of the same cards */
-const sample = by('sample'), three = by('three');
+const three = by('three');
 function compare(cards: Dealt[]) {
-  sample.replaceChildren(...cards.map((c) => make('img', { src: face(c.card, true), alt: title(c), className: c.down ? 'down' : '', width: 240, height: 354 })));
   VOICES.forEach((_, v) => {
     const s = sumUp(cards, v);
+    three.children[v]!.querySelector('.sample')!.replaceChildren(...cards.map((c) => make('img', { src: face(own(v), c.card, true), alt: title(c), className: c.down ? 'down' : '', width: 240, height: 354 })));
     three.children[v]!.querySelector('blockquote')!.replaceChildren(make('p', {}, s.hello), make('p', {}, s.first), make('p', {}, s.second));
   });
 }
-three.append(...VOICES.map((v) => make('figure', {}, make('img', { src: `app/art/${v.toLowerCase()}.webp`, alt: '', width: 720, height: 720, loading: 'lazy' }), make('figcaption', {}, v), make('blockquote'))));
+three.append(...VOICES.map((v) => make('figure', {}, make('img', { src: `app/art/${v.toLowerCase()}.webp`, alt: '', width: 720, height: 720, loading: 'lazy' }), make('figcaption', {}, v), make('div', { className: 'sample' }), make('blockquote'))));
 by('other').onclick = () => compare(shuffle(CARDS.length, true).slice(0, 3));
 compare([{ card: 17, down: false }, { card: 38, down: true }, { card: 34, down: false }]);
 

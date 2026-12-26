@@ -16,8 +16,8 @@ A visit to a reader, in a browser, on a computer or a phone. You sit down, think
 - The Celtic Cross, which Michael saved for this version. The places use the cartridge's five kinds of reading. With ten cards down, the reader needs four people or three of a number before it remarks on them.
 - A link that holds a reading.
 - A welcome page at `arcanon.retroverse.studio`, where a fortune teller has three cards out ready to turn. The table is under `/app/`.
-- A choice of pack: linocut or Atari. Michael chose the linocut look, and all 78 are done. The scenes are the old ones, told our own way.
-- The linocut pack is called Sideshow. It prints on A4 or US Letter, eight cards to a sheet, with backs.
+- A choice of pack, the cartridge's among them. Michael chose the linocut look, and all 78 are done. The scenes are the old ones, told our own way.
+- A pack for each reader: Sideshow in linocut for Cheeky, Kitchen Table in storybook paint for Warm, Small Hours in gold ink for Mysterious. Any pack goes with any reader. All three print on A4 or US Letter, eight cards to a sheet, with backs.
 - Cards laid out by hand, from a real pack, can be given to a reader.
 - Saved readings, with the question and a note. They are kept in the browser and nowhere else, and can be printed or taken away as a file. The cartridge page's files load here too.
 

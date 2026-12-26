@@ -6,7 +6,7 @@ import { ASKED, NOTE, type Saved, put, read } from '../core/shelf';
 import { shuffle } from '../core/shuffle';
 import { SPREADS } from '../core/spreads';
 import { Board, ask } from './Board';
-import { DECKS, portrait, saveDeck, savedDeck } from './decks';
+import { DECKS, deckFor, portrait, saveDeck, savedDeck } from './decks';
 import { Fan } from './Fan';
 import { Own } from './Own';
 import { Paper } from './Paper';
@@ -24,7 +24,7 @@ export function App() {
   const [chosen, setChosen] = useState<number | null>(null), [told, setTold] = useState(false);
   const [holding, setHolding] = useState(false), [note, setNote] = useState('');
   const [list, setList] = useState(shelf), [kept, setKept] = useState<Saved | null>(null), [mine, setMine] = useState(''), [word, setWord] = useState('');
-  const deck = DECKS[wishes.deck]!, spread = SPREADS[wishes.spread]!, panel = useRef<HTMLDivElement>(null);
+  const deck = deckFor(wishes.deck, wishes.voice), spread = SPREADS[wishes.spread]!, panel = useRef<HTMLDivElement>(null);
   const reading: Reading = { spread: wishes.spread, voice: wishes.voice, cards };
 
   // A link, from another browser or the cartridge's QR code: the cards are on the table, face up.
@@ -98,7 +98,7 @@ export function App() {
         {note && <p className="note" role="status">{note}</p>}
         {stage === 'sit' && <Sit wishes={wishes} onChange={(w) => { if (w.deck !== wishes.deck) saveDeck(w.deck); setWishes(w); }} onReady={() => { setNote(''); setStage('shuffle'); }} onOwn={() => { setNote(''); setStage('own'); scrollTo(0, 0); }} />}
         {stage === 'own' && <Own spread={wishes.spread} onRead={(c) => { const { asked } = wishes; lay(toDigits({ ...reading, cards: c }), null); setWishes((w) => ({ ...w, asked })); }} />}
-        {stage === 'sit' && <Shelf list={list} deck={deck} onList={setList} onOpen={(r) => lay(r.cards, r)} />}
+        {stage === 'sit' && <Shelf list={list} deck={(voice) => deckFor(wishes.deck, voice)} onList={setList} onOpen={(r) => lay(r.cards, r)} />}
         {stage === 'shuffle' && (
           <section className="shuffle">
             <img className="opposite" src={portrait(VOICES[wishes.voice]!)} alt="" />
@@ -164,7 +164,13 @@ export function App() {
                     <p role="status">{word || (kept ? `Saved on ${day(kept.saved)}.` : 'It is kept in this browser, on this device, and nowhere else.')}</p>
                   </form>
                 )}
-                {done && <div className="after"><button type="button" onClick={link}>Copy a link</button><button type="button" onClick={() => { const at = (wishes.deck + 1) % DECKS.length; saveDeck(at); setWishes({ ...wishes, deck: at }); }}>See the {DECKS[(wishes.deck + 1) % DECKS.length]!.name} cards</button><button type="button" onClick={again}>Shuffle again</button></div>}
+                {done && (
+                  <div className="ask" role="group" aria-labelledby="same">
+                    <p id="same">The same cards in another pack</p>
+                    {DECKS.map((d) => <button key={d.id} type="button" aria-pressed={d.id === deck.id} onClick={() => { saveDeck(d.id); setWishes({ ...wishes, deck: d.id }); }}>{d.name}</button>)}
+                  </div>
+                )}
+                {done && <div className="after"><button type="button" onClick={link}>Copy a link</button><button type="button" onClick={again}>Shuffle again</button></div>}
               </section>
             )}
           </div>
