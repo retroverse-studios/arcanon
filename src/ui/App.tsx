@@ -2,14 +2,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dealt, Reading } from '../core/reading';
 import { CARDS, VOICES, fromDigits, part, toDigits, verdict } from '../core/reading';
 import { reader } from '../core/reader';
+import { ASKED, NOTE, type Saved, put, read } from '../core/shelf';
 import { shuffle } from '../core/shuffle';
 import { SPREADS } from '../core/spreads';
 import { Board, ask } from './Board';
 import { DECKS, portrait, saveDeck, savedDeck } from './decks';
 import { Fan } from './Fan';
+import { Own } from './Own';
+import { Paper } from './Paper';
+import { Shelf, day } from './Shelf';
 import { Sit, type Wishes } from './Sit';
 
-type Stage = 'sit' | 'shuffle' | 'pick' | 'read';
+type Stage = 'sit' | 'own' | 'shuffle' | 'pick' | 'read';
+const shelf = (): Saved[] => { try { return read(localStorage); } catch { return []; } };
 const FRESH: Wishes = { asked: '', spread: 1, voice: 0, all: true, turned: true, deck: savedDeck() };
 
 export function App() {
@@ -18,28 +23,33 @@ export function App() {
   const [cards, setCards] = useState<Dealt[]>([]), [turned, setTurned] = useState<boolean[]>([]);
   const [chosen, setChosen] = useState<number | null>(null), [told, setTold] = useState(false);
   const [holding, setHolding] = useState(false), [note, setNote] = useState('');
+  const [list, setList] = useState(shelf), [kept, setKept] = useState<Saved | null>(null), [mine, setMine] = useState(''), [word, setWord] = useState('');
   const deck = DECKS[wishes.deck]!, spread = SPREADS[wishes.spread]!, panel = useRef<HTMLDivElement>(null);
   const reading: Reading = { spread: wishes.spread, voice: wishes.voice, cards };
 
   // A link, from another browser or the cartridge's QR code: the cards are on the table, face up.
-  const open = useCallback(() => {
-    const text = location.hash.slice(1);
-    if (!text) return;
+  const lay = useCallback((text: string, own: Saved | null) => {
     const r = fromDigits(text);
     if (!r) { setNote('That link does not hold a reading this table knows.'); return; }
     setNote('');
-    setWishes((w) => ({ ...w, asked: '', spread: r.spread, voice: r.voice }));
+    setWishes((w) => ({ ...w, asked: own?.asked ?? '', spread: r.spread, voice: r.voice }));
+    setKept(own); setMine(own?.note ?? ''); setWord('');
     setCards(r.cards);
     setTurned(r.cards.map(() => true));
     setChosen(0);
     setTold(true);
     setStage('read');
+    scrollTo(0, 0);
   }, []);
+  const open = useCallback(() => {
+    const text = location.hash.slice(1);
+    if (text) lay(text, shelf().find((r) => r.cards === text) ?? null);
+  }, [lay]);
   useEffect(() => { open(); addEventListener('hashchange', open); return () => removeEventListener('hashchange', open); }, [open]);
 
   const again = () => {
     history.replaceState(null, '', location.pathname + location.search);
-    setCards([]); setTurned([]); setGone([]); setChosen(null); setTold(false); setNote('');
+    setCards([]); setTurned([]); setGone([]); setChosen(null); setTold(false); setNote(''); setKept(null); setMine(''); setWord('');
     setWishes((w) => ({ ...w, asked: '' }));
     setStage('sit');
     scrollTo(0, 0);
@@ -69,16 +79,26 @@ export function App() {
     try { await navigator.clipboard.writeText(location.href); setNote('The link is copied. It holds the cards and the reader, and not your question.'); }
     catch { setNote('The link is in the address bar. It holds the cards and the reader, and not your question.'); }
   };
+  const save = () => {
+    try {
+      setKept(put(localStorage, { id: kept?.id ?? null, cards: toDigits(reading), asked: wishes.asked, note: mine }));
+      setList(shelf());
+      setWord('Saved in this browser.');
+    } catch { setWord('This browser will not store anything for this page, so it cannot be saved. You can still print it, or copy a link.'); }
+  };
   const p = chosen === null ? null : part(reading, chosen), sum = done && told ? reader(reading) : null, votes = done ? verdict(reading) : null;
 
   return (
     <>
       <header><button type="button" className="brand" onClick={again} aria-label="ARCANON: start again">ARCANON</button>
         {stage !== 'sit' && <p>{wishes.asked || spread.name}</p>}
+        {stage === 'sit' && <a href="#readings" onClick={(e) => { e.preventDefault(); document.getElementById('readings')?.scrollIntoView({ behavior: 'smooth' }); }}>Your readings{list.length > 0 && ` (${list.length})`}</a>}
       </header>
       <main data-stage={stage}>
         {note && <p className="note" role="status">{note}</p>}
-        {stage === 'sit' && <Sit wishes={wishes} onChange={(w) => { if (w.deck !== wishes.deck) saveDeck(w.deck); setWishes(w); }} onReady={() => { setNote(''); setStage('shuffle'); }} />}
+        {stage === 'sit' && <Sit wishes={wishes} onChange={(w) => { if (w.deck !== wishes.deck) saveDeck(w.deck); setWishes(w); }} onReady={() => { setNote(''); setStage('shuffle'); }} onOwn={() => { setNote(''); setStage('own'); scrollTo(0, 0); }} />}
+        {stage === 'own' && <Own spread={wishes.spread} onRead={(c) => { const { asked } = wishes; lay(toDigits({ ...reading, cards: c }), null); setWishes((w) => ({ ...w, asked })); }} />}
+        {stage === 'sit' && <Shelf list={list} deck={deck} onList={setList} onOpen={(r) => lay(r.cards, r)} />}
         {stage === 'shuffle' && (
           <section className="shuffle">
             <img className="opposite" src={portrait(VOICES[wishes.voice]!)} alt="" />
@@ -135,12 +155,22 @@ export function App() {
                     {VOICES.map((v, i) => <button key={v} type="button" aria-pressed={i === wishes.voice} onClick={() => { setWishes({ ...wishes, voice: i }); if (location.hash) history.replaceState(null, '', '#' + toDigits({ ...reading, voice: i })); }}>{v}</button>)}
                   </div>
                 )}
+                {done && (told || !spread.reader) && (
+                  <form className="keep" onSubmit={(e) => { e.preventDefault(); save(); }}>
+                    <h2>Keep this reading</h2>
+                    <label>What did you ask?<input value={wishes.asked} maxLength={ASKED} autoComplete="off" placeholder="Only if you want to write it down" onChange={(e) => { setWishes({ ...wishes, asked: e.target.value }); setWord(''); }} /></label>
+                    <label>A note to yourself<textarea value={mine} maxLength={NOTE} rows={3} onChange={(e) => { setMine(e.target.value); setWord(''); }} /></label>
+                    <div className="after"><button className="go">{kept ? 'Save the changes' : 'Save'}</button><button type="button" onClick={() => print()}>Print</button></div>
+                    <p role="status">{word || (kept ? `Saved on ${day(kept.saved)}.` : 'It is kept in this browser, on this device, and nowhere else.')}</p>
+                  </form>
+                )}
                 {done && <div className="after"><button type="button" onClick={link}>Copy a link</button><button type="button" onClick={() => { const at = (wishes.deck + 1) % DECKS.length; saveDeck(at); setWishes({ ...wishes, deck: at }); }}>See the {DECKS[(wishes.deck + 1) % DECKS.length]!.name} cards</button><button type="button" onClick={again}>Shuffle again</button></div>}
               </section>
             )}
           </div>
         )}
       </main>
+      {done && <Paper reading={reading} deck={deck} asked={wishes.asked} note={mine} when={day(kept?.saved ?? new Date().toISOString())} />}
       <footer>
         <p>The shuffle is fair. The meaning belongs to the tradition, and there is no scientific evidence that tarot works. It is for fun, and nothing here predicts anything.</p>
         <p>Made by <a href="https://retroverse.studio/">RetroVerse Studios</a> with the help of generative AI models: <a href="https://github.com/retroverse-studios/arcanon/blob/main/AI-USE.md">how</a>. There is a small <a href="https://arcanon-2600.retroverse.studio/">ARCANON for the Atari 2600</a> too.</p>

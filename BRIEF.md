@@ -17,13 +17,15 @@ A visit to a reader, in a browser, on a computer or a phone. You sit down, think
 - A link that holds a reading.
 - A welcome page at `arcanon.retroverse.studio`, where a fortune teller has three cards out ready to turn. The table is under `/app/`.
 - A choice of pack: linocut or Atari. Michael chose the linocut look, and all 78 are done. The scenes are the old ones, told our own way.
+- The linocut pack is called Sideshow. It prints on A4 or US Letter, eight cards to a sheet, with backs.
+- Cards laid out by hand, from a real pack, can be given to a reader.
+- Saved readings, with the question and a note. They are kept in the browser and nowhere else, and can be printed or taken away as a file. The cartridge page's files load here too.
 
 ## Next, *proposed*
 
-1. **A shelf of saved readings**, with the question and a note, as the cartridge's report page has. A printed report.
-2. **More readers.** ASTRON has ten storytellers, a pirate and a grandmother among them. Each needs about 74 lines here for the summing up.
-3. **More for each card**: light, truth and shadow, as NUMERON has, what is in the picture, its history, and where the traditions disagree. Words of its own for the Celtic Cross.
-4. **A reading written live** by a language model, only for somebody who brings their own key, with a plain note that the cards and question leave the computer.
-5. **A desktop version**, as the other two have.
+1. **More readers.** ASTRON has ten storytellers, a pirate and a grandmother among them. Each needs about 74 lines here for the summing up.
+2. **More for each card**: light, truth and shadow, as NUMERON has, what is in the picture, its history, and where the traditions disagree. Words of its own for the Celtic Cross.
+3. **A reading written live** by a language model, only for somebody who brings their own key, with a plain note that the cards and question leave the computer.
+4. **A desktop version**, as the other two have.
 
 Not decided: whether to offer the 1909 cards beside our own. They would have to be scans of the first printing, and the name on the box is a trade mark.

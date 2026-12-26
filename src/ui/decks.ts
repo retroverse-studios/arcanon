@@ -8,18 +8,24 @@ export interface Deck {
   /** Drawn in dots: keep them sharp. */
   dots: boolean;
   face: (card: number) => string;
+  /** The same, for a thumbnail. */
+  small: (card: number) => string;
   back: string;
+  /** What its files to print begin with. */
+  print: string;
 }
 const base = import.meta.env.BASE_URL + 'cards/';
 const two = (n: number) => String(n).padStart(2, '0');
 export const DECKS: Deck[] = [
   {
     id: 'linocut',
-    name: 'Linocut',
-    about: 'Printed in five inks',
+    name: 'Sideshow',
+    about: 'Linocuts: carved, then printed in five inks',
     dots: false,
     face: (n) => (PAINTED.has(n) ? `${base}linocut/card-${two(n)}.webp` : `${base}cartridge/card-${two(n)}.png`),
+    small: (n) => (PAINTED.has(n) ? `${base}linocut/small/card-${two(n)}.webp` : `${base}cartridge/card-${two(n)}.png`),
     back: `${base}linocut/card-back.webp`,
+    print: `${import.meta.env.BASE_URL}print/sideshow`,
   },
   {
     id: 'cartridge',
@@ -27,7 +33,9 @@ export const DECKS: Deck[] = [
     about: 'Dots, from the cartridge',
     dots: true,
     face: (n) => `${base}cartridge/card-${two(n)}.png`,
+    small: (n) => `${base}cartridge/card-${two(n)}.png`,
     back: `${base}cartridge/card-back.png`,
+    print: 'https://arcanon-2600.retroverse.studio/print/arcanon-deck-78',
   },
 ];
 

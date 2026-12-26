@@ -29,3 +29,11 @@ The page was first held back until all 78 cards were ready. It went up with 34 i
 **Counting.** The first pass got the easy cards right and most of the crowded ones wrong: six swords for the Nine, eleven coins for the Ten. The Ten of Swords had exactly ten. Four were so nearly right that a small program mended them. Two cups short of nine, the innkeeper on the Nine of Cups was given one at each end of the bench, and suits it. The rest had their scenes written again, saying where things stand and not only how many.
 
 **The whole pack, the same night.** After three rounds of painting all 78 cards were in, 14 of them mended. Looking closely mattered: a Five of Wands that had passed at a glance had six sticks, and a Ten of Wands had thirteen. The Five of Wands has four people where its words say five.
+
+## 2026-12-26: something to keep
+
+**Saved readings.** Michael said yes to a shelf of saved readings, as long as they stay in the browser: he does not want a server holding anybody's data. They are kept in the browser's own storage, with the question and a note, and can be printed or saved to a file. NUMERON and ASTRON were looked at for the same thing. Both keep the people you add, and neither keeps a reading with a note.
+
+**A name and a pack to print.** He asked whether "linocut" means anything. It does, a picture cut into lino and printed, but it says how the cards were made and is no name for a pack. The pack is now called Sideshow. The sheets are laid out as the cartridge's are. The last card sends people to the site with cards they have dealt themselves, and the site had no way to take them, so that was added.
+
+**A pack for each reader.** His idea: three readers, three packs. Samples in four looks were started the same day.

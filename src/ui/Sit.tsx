@@ -7,7 +7,7 @@ export interface Wishes { asked: string; spread: number; voice: number; all: boo
 const MANNER = ['So many sticks. Somebody has plans.', 'All upside down. Never mind. So are bats.', 'The cards disagree. One of them is smiling.'];
 
 /** Before the cards: a question, a spread and somebody to read for you. */
-export function Sit({ wishes, onChange, onReady }: { wishes: Wishes; onChange: (w: Wishes) => void; onReady: () => void }) {
+export function Sit({ wishes, onChange, onReady, onOwn }: { wishes: Wishes; onChange: (w: Wishes) => void; onReady: () => void; onOwn: () => void }) {
   const set = (w: Partial<Wishes>) => onChange({ ...wishes, ...w });
   return (
     <form className="sit" onSubmit={(e) => { e.preventDefault(); onReady(); }}>
@@ -62,13 +62,14 @@ export function Sit({ wishes, onChange, onReady }: { wishes: Wishes; onChange: (
             </label>
           ))}
         </div>
+        <p className="toprint">Print the {DECKS[wishes.deck]!.name} pack and cut it out: <a href={DECKS[wishes.deck]!.print + '-a4.pdf'}>A4</a> or <a href={DECKS[wishes.deck]!.print + '-letter.pdf'}>US Letter</a> (PDF). All 78 cards, with backs.</p>
       </fieldset>
       <div className="last">
         <div className="extras">
         <label><input type="checkbox" checked={wishes.all} onChange={(e) => set({ all: e.target.checked })} /> All 78 cards, not only the 22 famous ones</label>
         <label><input type="checkbox" checked={wishes.turned} onChange={(e) => set({ turned: e.target.checked })} /> Some may come upside down</label>
         </div>
-        <button className="go">Take the cards</button>
+        <div className="after"><button className="go">Take the cards</button><button type="button" onClick={onOwn}>I have my own cards</button></div>
       </div>
     </form>
   );

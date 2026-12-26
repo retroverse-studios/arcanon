@@ -8,7 +8,9 @@ It grew out of [ARCANON for the Atari 2600](https://arcanon-2600.retroverse.stud
 
 **[Sit down at the table](https://arcanon.retroverse.studio/)**
 
-**Status, 2026-12-25:** the table and the welcome page are up. So is a pack of our own, all 78 cards, in the look of linocuts. You can use the cartridge's cards instead.
+**Status, 2026-12-25:** the table and the welcome page are up. So is a pack of our own, all 78 cards, in the look of linocuts. You can use the cartridge's cards instead. The linocut pack is called Sideshow, and there are sheets of it to [print and cut out](public/print/). Lay your own cards out and the table will read them.
+
+Readings can be saved, with the question and a note. They stay in the browser's own storage on that device. There is no server and no account.
 
 ![The 78 cards, in the look of linocuts](art/linocut.jpg)
 

@@ -38,12 +38,12 @@ def printed(im):
     return x0, y0, w - x1, h - y1
 
 
-def card(path, back=False):
+def card(path, back=False, size=1, edge=EDGE):
     im = Image.open(path).convert("RGB")
     x0, y0, x1, y1 = printed(im)
     grow = 5                                    # past the ragged edge of the ink
     im = im.crop((x0 + grow, y0 + grow, x1 - grow, y1 - grow))
-    w, h = W - 2 * EDGE, H - 2 * EDGE
+    w, h = round((W - 2 * EDGE) * size), round((H - 2 * EDGE) * size)
     if im.width / im.height > w / h:            # trim what is over, the same from both sides
         n = round(im.height * w / h)
         im = im.crop(((im.width - n) // 2, 0, (im.width - n) // 2 + n, im.height))
@@ -54,6 +54,8 @@ def card(path, back=False):
     if back:                                    # the same upside down as the right way up, so that nothing is given away
         top = im.crop((0, 0, w, h // 2))
         im.paste(top.rotate(180), (0, h - h // 2))
+    if not edge:
+        return im
     out = Image.new("RGB", (W, H), CREAM)
     out.paste(im, (EDGE, EDGE))
     return out
