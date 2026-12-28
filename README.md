@@ -8,7 +8,7 @@ It grew out of [ARCANON for the Atari 2600](https://arcanon-2600.retroverse.stud
 
 **[Sit down at the table](https://arcanon.retroverse.studio/)**
 
-**Status, 2026-12-26:** the table and the welcome page are up. Each of the three readers has a pack of their own, all 78 cards: Sideshow, in the look of linocuts, for the cheeky one, Kitchen Table, in storybook paint, for the warm one, and Small Hours, in gold ink on black, for the mysterious one. You can use any pack with any reader, or the cartridge's cards instead. There are sheets of all three to [print and cut out](public/print/). Lay your own cards out and the table will read them.
+**Status, 2026-12-28:** the table and the welcome page are up. Each of the three readers has a pack of their own, all 78 cards: Sideshow, in the look of linocuts, for the cheeky one, Kitchen Table, in storybook paint, for the warm one, and Small Hours, in gold ink on black, for the mysterious one. You can use any pack with any reader, or the cartridge's cards instead. There are sheets of all three to [print and cut out](public/print/). Lay your own cards out and the table will read them. There is a [beginner's book](https://arcanon.retroverse.studio/app/arcanon-book.pdf) to download: 200 pages, with every painting facing its words.
 
 Readings can be saved, with the question and a note. They stay in the browser's own storage on that device. There is no server and no account.
 
@@ -38,7 +38,7 @@ pnpm test
 pnpm site       # the welcome page and the table together, in site/
 ```
 
-`src/core/` holds the rules, with nothing of the screen in them: the spreads, the shuffle, the readings, the reader and the links. `src/ui/` is the table, and `welcome/` is the page at the front door. `tools/paint.py` holds what each card shows and the look of each pack, `art/picked.json` says which paintings were chosen, and `tools/pack.py` trims and frames them. `tools/words.py` brings the words over from the cartridge's own files, if `arcanon-2600` is in the folder beside this one.
+`src/core/` holds the rules, with nothing of the screen in them: the spreads, the shuffle, the readings, the reader and the links. `src/ui/` is the table, and `welcome/` is the page at the front door. `tools/paint.py` holds what each card shows and the look of each pack, `art/picked.json` says which paintings were chosen, and `tools/pack.py` trims and frames them. `tools/words.py` brings the words over from the cartridge's own files, if `arcanon-2600` is in the folder beside this one. The longer words about each card are in [`words/cards.txt`](words/cards.txt), and `python3 tools/book.py` makes the book from them. It stops if a page does not fit, if any of a card's words are missing, or if a page number in the text is wrong. It needs the paintings as they came, which are too big for this repository.
 
 ## Earlier work
 
@@ -52,4 +52,4 @@ ARCANON has none of these programs' code, words or pictures. They came first, an
 
 ARCANON is made with the help of generative AI models, under the direction of Michael Borck. [`AI-USE.md`](AI-USE.md) says which parts, and how the work is checked.
 
-MIT licence. If you find a mistake, please [open an issue](https://github.com/retroverse-studios/arcanon/issues) or send a pull request.
+The code is under the MIT licence ([`LICENSE`](LICENSE)). The words, the pictures and the book are under CC BY-NC-SA 4.0 ([`LICENSE-DOCS`](LICENSE-DOCS)). If you find a mistake, please [open an issue](https://github.com/retroverse-studios/arcanon/issues) or send a pull request.

@@ -63,7 +63,7 @@ export function Sit({ wishes, onChange, onReady, onOwn }: { wishes: Wishes; onCh
             </label>
           ))}
         </div>
-        <p className="toprint">Print the {deck.name} pack and cut it out: <a href={deck.print + '-a4.pdf'}>A4</a> or <a href={deck.print + '-letter.pdf'}>US Letter</a> (PDF). All 78 cards, with backs.</p>
+        <p className="toprint">Print the {deck.name} pack and cut it out: <a href={deck.print + '-a4.pdf'}>A4</a> or <a href={deck.print + '-letter.pdf'}>US Letter</a> (PDF). All 78 cards, with backs. New to this? There is <a href={`${import.meta.env.BASE_URL}arcanon-book.pdf`}>a beginner’s book</a> (PDF, 16 MB).</p>
       </fieldset>
       <div className="last">
         <div className="extras">

@@ -61,6 +61,11 @@ main section { padding: clamp(3.5rem, 8vw, 7rem) var(--side); }
 .pack > .heard { font: 400 clamp(1.4rem, 2.6vw, 2rem)/1.25 var(--disp); color: var(--ink); min-height: 3.8rem; max-width: 60rem; }
 .heard b { font-weight: 400; color: var(--gold); margin-right: 0.4em; }
 
+/* the book */
+.book { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-top: 0; }
+.book img { box-shadow: 0 0.6rem 2rem #000; }
+.book p { margin-top: 1rem; color: var(--soft); max-width: 34rem; }
+
 /* the readers, on the table's cloth */
 .readers { background: var(--plum); }
 .sample { display: flex; gap: 0.6rem; margin: 0.8rem 0 1.2rem; }
@@ -118,7 +123,7 @@ blockquote { margin: 0.3rem 0 0; line-height: 1.4; min-height: 8.4em; }
   .spreads > div { grid-template: auto 1fr / 9rem 1fr; column-gap: 1.2rem; align-items: center; }
   .spreads h3 { margin: 0; align-self: end; } .spreads p { align-self: start; }
   .mini { --w: min(2.3rem, calc(9rem / var(--rows) / 1.65)); grid-row: span 2; align-self: center; }
-  .twice, .plain { grid-template-columns: 1fr; }
+  .twice, .plain, .book { grid-template-columns: minmax(0, 1fr); }
   .wagon p { position: static; padding: 1.4rem var(--side) 0; }
   .wagon img { aspect-ratio: 1.15; object-fit: cover; object-position: 78% 50%; }
 }

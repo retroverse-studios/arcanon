@@ -1,0 +1,26 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 Michael Borck
+
+This license applies to the WRITTEN AND VISUAL CONTENT of this project:
+
+  - the words in words/ and src/core/words.json
+  - the pictures in art/ and public/
+  - the book and the packs to print
+  - README.md and the other Markdown files
+
+Most of the pictures were made with generative AI models. Whether such a
+picture has copyright differs from one country to another. This license covers
+whatever rights Michael Borck holds in them, and claims no more than that.
+
+You may share and adapt this content if you give credit, link to the license
+and say what you changed. You may not use it commercially. If you adapt it,
+share the result under the same license.
+
+This is a summary, not a substitute for the license. The full text is at:
+
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+The code in this repository is licensed separately under the MIT License: see
+the LICENSE file.

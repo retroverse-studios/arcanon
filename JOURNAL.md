@@ -43,3 +43,15 @@ The page was first held back until all 78 cards were ready. It went up with 34 i
 156 more paintings took most of a day, and then the counting began. The model can paint a rainbow and a family dancing under it, and cannot put ten cups on the rainbow. 33 of the new cards were mended with copies of things in the same picture. In both packs the innkeeper on the Nine of Cups has the cups that would not fit on his shelf standing on the bench beside him. The Ten of Wands had seventeen logs in one pack and thirteen in the other.
 
 Each reader starts with their own pack, and any pack can be used with any reader, even with the cards already on the table.
+
+## 2026-12-28: a book for beginners
+
+**Where it came from.** Michael had asked whether ARCANON had "a sort of a beginner tarot book". It had none. ESPERON's was made first, and ARCANON's came next.
+
+**One book or three.** The first plan was a book for each pack. Michael asked what the difference would be, if only the pictures changed, and whether three were needed. They were not. Kitchen Table has the large painting, and the same card from Sideshow and Small Hours stands beside the words.
+
+**The words.** About 14,000 of them, for 78 cards: what to notice, the right way up, upside down, somebody's question and an answer, and which cards it is easily mixed up with. They were written with all three paintings of each card side by side, because the three do not agree on everything. The Chariot is pulled by sphinxes in two packs and by something more like lions in the third. The Six of Swords was asked for with a passenger, and nobody painted one. The words say only what is true of all three.
+
+**The Devil's guests.** Seen large, the two laughing guests on Kitchen Table's Devil looked like children, with wine and chains. Nobody had noticed at the size of a card. They were painted again as an old couple, and the sheets to print were made again.
+
+**What went wrong.** Chrome had shrunk every page by a little over one percent, because the coloured lines in the contents stuck out at the side. The check that was meant to catch it, copied from ESPERON's book, asked for the wrong edge and passed. It is mended in both. ESPERON's own book had come out at the right size.

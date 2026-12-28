@@ -1,0 +1,709 @@
+; The longer words about each card, for the beginner's book. tools/book.py reads them.
+; means: the card in a line. short: a few words for the table at the back, the right way up | upside down.
+; look: what to notice in the picture. It has to be true of all three painted packs.
+; up, down: what it means, the right way up and upside down.
+; asked: somebody's question | how the card answers it. "asked down" when the card came up upside down.
+; apart: which cards it is easily mixed up with.
+; "Something to do" is not here: it is the cartridge's own line, from src/core/words.json.
+
+# The Fool
+means: Setting out before you are ready
+short: A fresh start | Cold feet, or a silly risk
+look: A traveller walks towards a cliff, looking at the sky. All they own is in one small bundle. The dog has seen the edge.
+up: You are at the beginning of something, and you do not know how it goes. Being new is useful. You can ask the silly question, and try what the experts gave up on years ago. The card is on your side. It only asks you to glance down now and then.
+down: One foot out and one foot back. You may be waiting to feel ready, and that feeling tends to turn up afterwards. Or you have jumped already, and are now reading the instructions.
+asked: Shall I join the choir, when I cannot read music? | The Fool cannot read the map. Go once, stand beside somebody loud, and see if your feet take you back there next week.
+apart: The Fool walks off with nothing. The Magician lays out the tools first. An Ace is only the chance to start.
+
+# The Magician
+means: You have what you need, so use it
+short: Skill, getting started | Tricks, or talent left in a drawer
+look: One arm points up and the other points down at the table. On it are a cup, a sword, a coin and a stick, which is one thing from each suit.
+up: This is an idea turning into a thing. Everything needed is within reach, and so is somebody who can work it, probably you. What is missing is the part where you pick something up. The Magician has very good tools and has not made a shelf yet.
+down: All show. Somebody may be dazzling you so that you do not ask about the price. It can also be you, with a cupboard full of equipment and nothing to show for it.
+asked: Do I need a better camera before I start? | There are four things on the table and none of them is new. Take a hundred pictures with the one in your pocket.
+apart: The Magician makes something happen. The High Priestess, next door, waits and notices. You need both, though seldom on the same day.
+
+# The High Priestess
+means: You know more than you are saying
+short: Intuition, a secret kept | A secret too heavy, a hunch ignored
+look: She sits very still between a dark pillar and a pale one, with a finger to her lips. Whatever is written on the paper in her lap, she has read it.
+up: Part of you worked this out a while ago. It is hard to hear, because everyone is talking and you are one of them. The card asks for quiet, and for a bit less advice. It can also be somebody who knows and has good reasons for not telling.
+down: The secret has begun to take up room. Or you had a feeling about it, and talked yourself out of it with a list. Go back and look at what the feeling said.
+asked: Why did I say no to that job? | She has a finger to her lips, so she is no help. But you did not need to think about it for even a minute. That is worth writing down.
+apart: She keeps quiet because she knows. The Hermit goes away in order to find out.
+
+# The Empress
+means: Things grow when they are looked after
+short: Plenty, care, growth | Looking after everybody but you
+look: She is lying on cushions in the wheat, with a basket of fruit and a cake. Nobody has weeded, and it is growing all the same.
+up: Comfort, food, children, gardens, anything that gets bigger if you feed it. Something is doing well, and it did not need pushing. This card is generous. If you were hoping for permission to enjoy yourself, she has already cut you a slice.
+down: You are so busy feeding the others that your own dinner is cold. It can also be fussing, which is care with the brakes off. The plant does not need more water.
+asked down: How can I help my son revise? | Upside down she says that you have helped. Put a sandwich beside him and leave the room.
+apart: The Empress makes it grow. The Emperor builds the fence round it. The Queen of Pentacles does the same work on a household budget.
+
+# The Emperor
+means: Somebody has to decide
+short: Order, rules, being in charge | Bossiness, or nobody in charge
+look: A stone chair, and he looks as if he has been in it for years. There are rams' heads on the arms. He is not the sort to change seats.
+up: A plan, a limit, a person who will say how it is going to be. That can be a relief. Children, builders and committees all do better when they know who is deciding. If nobody else has sat down in the chair, it may be yours.
+down: Too much of it, or none. He may be giving orders because he has run out of reasons. Or there are two of him, and they are both writing the rota.
+asked: How do I get this house move to happen? | Somebody needs to choose the date. Choose it, write it on the wall, and let the arguing take place around it.
+apart: The Emperor makes the rules. The Hierophant passes on old ones. Justice looks at whether they were fair.
+
+# The Hierophant
+means: The way it has always been done
+short: Tradition, teaching, belonging | Breaking with custom
+look: An old teacher in a very tall hat, with two students in front of him. There are two crossed keys on the step, and he is the one who knows what they open.
+up: Schools, faiths, families, clubs, and any aunt who knows how the pudding is made. Someone worked this out before you were born, and it would save time to ask. Learn the proper way first. You can be original next week.
+down: The proper way has stopped fitting. Perhaps it never fitted you, and you were too polite to say. Rules are easier to break well if you know what they were for.
+asked: Shall we have a big wedding? | He is in favour of the hat, naturally. Ask which parts of the old way you would miss. Keep those, and leave the rest in the box.
+apart: The Hierophant teaches a whole room. The Hermit has one lamp, and you have to climb up and find him.
+
+# The Lovers
+means: A choice made with your heart
+short: Love, a choice that matters | At cross purposes
+look: Two people hold hands under a tree. A great winged figure is above them, and has not said which way they ought to go.
+up: Yes, it can mean love. It is just as often a choice, the sort that shows what you care about. Two good things are on offer, and you cannot have both of them properly. Imagine that each one has gone. Which one hurts?
+down: Two people having two different conversations, politely. Or it is you, saying one thing and wanting another. No harm has been done yet. Somebody has to go first and say what they meant.
+asked: The flat by the sea, or the one near work? | This is not about flats. One of them is how you live now, and one is how you would like to. Choose the one you would miss.
+apart: The Two of Cups is about liking somebody. The Lovers is about choosing them. The Two of Swords is not choosing at all.
+
+# The Chariot
+means: Getting there by holding on
+short: Drive, winning, control | Pulling two ways, going nowhere
+look: The driver has the reins. The two beasts in front are lying down, one dark and one pale, and you may have noticed that nobody is moving yet.
+up: Will power, and a bit of speed. You can get this done, because you are holding two things together that would rather go in different directions. Know where you are going before you shout at the horses. They are not even horses.
+down: A lot of noise and the wheels in a rut. You may be pulling against yourself. It is also what you get when somebody is steering very hard in the wrong street.
+asked: Can I finish the course and keep my job? | They are the dark one and the pale one, and they do not like each other. It will go, for as long as you hold both reins. Plan for a rest after it.
+apart: The Chariot wins by holding tight. Strength wins by a gentle hand. The Knight of Wands has let go of the reins.
+
+# Strength
+means: Being gentle on purpose
+short: Courage, patience, a soft hand | Worn out, or forcing it
+look: She rests her hand on a lion's head. The lion could leave, or eat her. It has shut its eyes instead.
+up: Nobody is fighting on this card, which surprises people. The strong thing here is staying calm next to something that growls, whether that is a person, a piece of news or your own temper. It takes longer than shouting. It works for longer too.
+down: You have been calm for months, and it has cost you. Even lions lie down. It may also be that you are shoving at something that would open if you pulled.
+asked: How do I tell my father he should stop driving? | Go on a good day, sit beside him and do not raise your voice. He is the lion, and he knows what you have come about.
+apart: Strength holds the lion. The Chariot holds the reins. If you are gritting your teeth, it is the Chariot.
+
+# The Hermit
+means: Going off on your own to think
+short: Quiet, searching, a wise friend | Hiding, or alone too long
+look: He is alone on a snowy hill, with a lantern and a star to see by. They light up about one step.
+up: You need less company and more daylight, or the other way about. Take the question for a walk. He cannot see the whole road from up there, and does not mind, because one step is enough to be going on with. He may also be a person you could ask, who will not make a fuss.
+down: This began as a rest and has turned into hiding. Somebody has been wondering where you are. It could also be that you have thought about it all you can, and now you have to go down and do it.
+asked: Why am I so tired of everybody? | It is not everybody. It is every evening. Keep one for yourself, and put it on the calendar in ink.
+apart: The Hermit is alone because he chose it. In the Five of Cups they are alone because they are sad. The Four of Swords is asleep.
+
+# Wheel of Fortune
+means: It turns, and not because of you
+short: Luck, change, your turn | The same thing again, bad timing
+look: A fox holds on at one side, a hare at the other, and an owl sits on top. The owl was not at the top yesterday.
+up: Things are changing, and you are not the one changing them. If it has been bad it is on its way up. If it has been good, enjoy it now. There is no trick to a wheel. You hold on, and you try not to be rude about people on the other side.
+down: Round again, and you know this bit. Perhaps the luck really is poor this week. Or perhaps you keep getting back on at the same place, and a person standing beside it could tell you why.
+asked: Is this a good time to sell my old van? | Nobody knows, the owl included. Decide what price would make you smile, and sell it when somebody says that number.
+apart: The Wheel is slow, and it comes back round. The Tower is quick, and it does not. Judgement is a change you have to get up for.
+
+# Justice
+means: What is fair, and what follows
+short: Fairness, truth, owning up | Unfairness, a thumb on the scales
+look: A sword in one hand and a pair of scales in the other. In one pan there is a feather. The face gives nothing away.
+up: The facts matter today, even the small ones. If you have been straight, this card is good company. If you have not, it would like a word. It is useful for contracts, for sharing things out, and for the question of who really left the gate open.
+down: Something is not even, and somebody knows it. Look for the thumb. It may be yours. Being hard on yourself is also unfair, and people who would never do it to a friend do it every night.
+asked: My brother wants to split Mum's things. How do we do it? | Slowly, and on paper. Let each of you say what you would weigh heaviest, before anybody picks anything up.
+apart: Justice weighs a thing that happened. Judgement asks what you will do now. The King of Swords is a person who does both for a living.
+
+# The Hanged Man
+means: Stuck, with an interesting view
+short: A pause, a new angle | Waiting for nothing, a pointless sacrifice
+look: They are upside down by one ankle, and smiling, with a glow round the head. It is in no way an accident.
+up: Nothing is going to happen for a while, and pushing will not help. So look at it from here. Things that seemed important fall out of your pockets. It may be that you have to give something up to see it properly, and you may find that you do not want it back.
+down: You are still hanging there long after you saw the view. Or you gave up a good deal for somebody and are waiting for them to notice. They have not. You could tell them, or you could come down.
+asked: Why have I heard nothing about my application? | Because it is on a desk. You cannot hurry a desk. What would you do this month if the answer were no? Start on that.
+apart: The Hanged Man is waiting and has made peace with it. The Eight of Swords feels tied up, and could walk away. This is the one that looks the same way up when it is not.
+
+# Death
+means: One thing is over
+short: An ending that makes room | An ending put off
+look: A skeleton on a pale horse, holding out a rose. There are flowers beside the path. The horse is not in a hurry.
+up: This is about an ending, and hardly ever about a funeral. A job, a habit, a way of thinking about yourself. It has finished, and it leaves room on the shelf. People are often sad about it and relieved about it, on the same afternoon. Both are allowed.
+down: It ended some time ago and you are still laying a place for it. There is no need for a ceremony, unless you like them. Start with the small thing that you have kept in the box it came in.
+asked: What happens if I stop running the club? | It stops, or somebody else runs it their way. You will find out what your Tuesdays were for. He has brought you a rose, so there may have been some thanks due.
+apart: Death is an ending that you can see coming. The Tower arrives without ringing. The Ten of Swords is an ending with a lot of drama in it.
+
+# Temperance
+means: A bit of this and a bit of that
+short: Balance, mixing, patience | Too much, out of step
+look: An angel is pouring water from one cup towards another. A good deal of it goes into the stream, and nobody seems worried.
+up: The answer is somewhere in the middle, and you will not hit it at the first pour. Add a little, taste it, add a little more. It is a good card for two families in one house, for recipes, and for anybody who has been told to choose when they could mix.
+down: One side of it has got away from you. Too much work, too much cake, too much news. You do not have to stop. Pour some of it back.
+asked: How do I get on with my new manager? | Like getting into cold water. A little honesty, and wait. A little more, and wait. Nobody has ever been grateful for the whole jug at once.
+apart: Temperance mixes two things into one. The Two of Pentacles keeps two things apart and in the air. Justice weighs them.
+
+# The Devil
+means: It is fun, and it has a hook in it
+short: Temptation, habit, being tied | Letting go, slipping the chain
+look: He is a wonderful host. The two guests are laughing, with chains round their necks. The chains are loose. They could lift them off.
+up: This is something you like too much, or cannot seem to leave. A phone, a person, a grudge, a shop. The card does not wag its finger. It asks who is holding the other end. Usually nobody is, and it is only that the party is warm and the way out is dark.
+down: You have got the chain over your ears, or are about to. It will feel odd for a while, as if you had forgotten your watch. You may miss the company more than the habit.
+asked: Why do I keep checking my old workplace online? | It is a party you were asked to leave, and you like to hear that the music got worse. The chain is loose. Try a week without looking.
+apart: The Devil is a thing you could leave. In the Eight of Swords you do not know that you could. The Four of Pentacles is holding on, but to money.
+
+# The Tower
+means: It comes down, and it is loud
+short: A sudden change, a shock | A crack, a near miss
+look: Lightning has knocked the top off, and there are bricks in the air. Two people have jumped. The tower stood on a rock in the sea, so somebody was quite sure of themselves.
+up: A surprise that knocks something over. A plan, or an idea you had about somebody. It is a rotten afternoon. But nobody could see what was holding the thing up until now, and the answer was: not much. Keep the good bricks.
+down: You can hear it creak. Everyone is being polite about the crack in the wall. A small awkward talk now is cheaper than a loud one later. Or it has fallen already, and you are holding up the last wall on your own.
+asked: What is wrong with our band? | Something that nobody will mention at rehearsal. Mention it. You may lose a drummer, and you may find out which songs you liked.
+apart: The Tower is quick and it was not your idea. Death is slow and rather courteous. The Five of Pentacles is what a cold spell feels like afterwards.
+
+# The Star
+means: It is quiet, and there is hope
+short: Hope, calm, mending | Doubt, looking the wrong way
+look: Somebody kneels by a pool under one huge star, pouring out two jugs as if there were plenty more. There is a bird in the tree. Nobody is watching them.
+up: The storm has gone over, and you can hear yourself again. This is a gentle card, about getting your trust back in small amounts. It does not hand you the thing you wished for. It says that wishing is sensible again, and there is more in the jug than you thought.
+down: You have stopped looking up. It is there, and there are clouds in front of it, as there often are. One good evening would do more than one good plan.
+asked: Will I ever feel like painting again? | It cannot promise. It shows somebody doing a small quiet thing at night, for no reason. Leave the paints out on the table.
+apart: The Star is hope with nothing to show for it yet. The Sun is the good thing itself. The Moon is the same night with the lights off.
+
+# The Moon
+means: It looks odd in the dark
+short: Doubt, dreams, things unclear | Fog lifting, a fear named
+look: The moon has a face and is half asleep. A dog and a wolf are howling at it, and something with claws is in the pond. The path goes between two towers.
+up: You cannot see this properly yet, so your mind is filling in the gaps, and it has a taste for monsters. That does not make you wrong. A hunch may be worth a second look. Only do not sign anything until the morning.
+down: It is getting light, and the shape in the corner turns out to be the washing. You may feel silly. Or you knew what it was all along, and left the lamp off because you liked the story better.
+asked: Is my friend cross with me? | You have two short messages and a long night to think about them. That is not enough to go on. Ask, in daylight, in one sentence.
+apart: The High Priestess knows and will not say. The Moon does not know. The Nine of Swords is the Moon with a duvet.
+
+# The Sun
+means: It is as good as it looks
+short: Joy, success, warmth | A small cloud, good things missed
+look: A child on a white pony has let go with both hands. The sun has a face, and it is delighted. There are sunflowers as well, in case you had not noticed.
+up: Good news, plainly told. This went well, or it is about to be easy, or it is just a fine day and you are in it. Clever people look for the catch in this card. There is a wall behind the pony, and nobody on the card is interested in it.
+down: The sun is still out. You are indoors, working on something about how to be happier. The good part may be small today, and worth going to look for.
+asked: Was it a mistake to say yes to the camping trip? | No. Take a coat, since you are you, and then forget about it.
+apart: The Sun is simple happiness. The Nine of Cups is being pleased with yourself. The Ten of Cups is the whole family out in the garden.
+
+# Judgement
+means: Something calls, and you get up
+short: A call, a second chance | Hitting snooze, being hard on yourself
+look: Somebody in the clouds is blowing a very long trumpet. Below, three people have stood up out of their stone boxes with their arms in the air. They look pleased to be awake.
+up: The word sounds like a telling-off, and the picture is an alarm clock. Something wants you, and you have been lying there pretending not to hear it. You know more than you did last time. Look back once, forgive what you find, and answer.
+down: You are still going over an old exam. Nobody else has kept the paper. Or the trumpet went and you turned over, which is a pity, though it does have a snooze button.
+asked: Should I go back to teaching? | Notice if you sat up when you wrote that. If you did, ring one person at a school this week. If you only sighed, let it go by.
+apart: Judgement is a call to do something. Justice is about what is fair. The Wheel turns without asking you.
+
+# The World
+means: You have got to the end of it
+short: Finishing, arriving, wholeness | One last bit undone
+look: Somebody is dancing in a wreath of leaves with a long scarf flying. There is an animal in each corner, looking on. It is the last of the big cards.
+up: It is finished, or it will be as soon as you say so. All the parts are there. Do not run straight off to the next thing. A dance about the kitchen is quite usual at this point. After this, the pack starts again with the Fool.
+down: Nearly. There is one dull bit left, and you have been admiring the rest so as not to look at it. Or it is good enough, and you are the only person who does not think so.
+asked: When will the kitchen be done? | When you have painted behind the door, or decided that nobody looks behind the door. Both of them count.
+apart: The World is the end of a long road. The Ten of Cups is a happy home, which is never finished. The Four of Wands is a party on the way.
+
+# Ace of Wands
+means: A spark
+short: An idea, the wish to begin | Wrong moment, damp wood
+look: A hand holds up a stick that has put out new leaves. Nobody planted it. There is a castle in the hills, a long way off.
+up: You want to do something, and the wanting is the news. It has no plan yet and probably no budget. Use it while it is warm. Ten bad minutes today will take you further than a good start in spring.
+down: The idea is all right and the day is wrong. You may be tired, or have four of these already. Put it in a drawer with a label on it. If it is any good it will knock.
+asked: What shall I do with my free Fridays? | The thing you thought of just now, before the sensible one.
+apart: All four Aces are a start. Wands is wanting to. Cups is a feeling, Swords is a clear thought, and Pentacles is something you could put in your pocket.
+
+# Two of Wands
+means: Looking at the map with your coat on
+short: Planning, a wide view | Staying in, two plans at once
+look: Somebody stands on a wall and looks at the water. They have a small globe in one hand, which must be handy, and they have not left.
+up: You have done well enough to look further. From up here it all seems possible, and it is pleasant to go on looking. That is the snag. Going needs a road, and any good road will do for the first mile.
+down: Home is comfortable and the map is folded. That is a perfectly good choice, if you did choose it. Otherwise go to the corner and see how it feels.
+asked: Should we move abroad? | You are on the wall with the globe. Go for a fortnight in the wet season, and buy your milk there.
+apart: The Two is still planning. In the Three the ships have sailed. The Fool did not plan, and is halfway down the road.
+
+# Three of Wands
+means: You have sent it off, and now you watch
+short: Waiting for it to come in | A delay, no answer yet
+look: They have their back to us and are looking out to sea. The sails are a long way off. There is nothing more to do from here.
+up: The first part is done. The letter is posted, the seeds are ordered, and it is out of your hands. It feels like doing nothing. A good time to think about where it is all going to go when the ships come home.
+down: It is late. Most things are. Before you worry, check that you wrote the right address on it. You could also ask, which takes a minute.
+asked: I sent out my story in March. What now? | Write another one. You will be a better sailor if you have more than one ship.
+apart: In the Three of Wands you wait for something you sent. In the Seven of Pentacles you wait for something you planted, and you can water it.
+
+# Four of Wands
+means: There is bunting up
+short: A party, a homecoming | A quiet do, a party that drags
+look: Four sticks with a garland of flowers across them, and two people dancing underneath. There is a castle behind, and they are not in it.
+up: Something is worth marking. A birthday, a finished shed, a friend back from somewhere. The work is not all done, and this card says to stop anyway. People are glad you are here. Let them be.
+down: You are smiling so hard that your face aches. A smaller party would suit you, with the good biscuits. Sometimes home is where you can take your shoes off, and sometimes it is where you have to put them on.
+asked: Do I have to make a fuss about turning fifty? | No, but somebody will. Choose the fuss yourself, and it can be soup.
+apart: The Four of Wands is an occasion. The Three of Cups is your friends, on any wet Tuesday.
+
+# Five of Wands
+means: Everybody is talking at once
+short: A squabble, healthy rivalry | Keeping the peace, a row avoided
+look: They are all waving long sticks beside a tent. You cannot tell if they are fighting or trying to put it up. Nor can they.
+up: A muddle of opinions, with elbows. Nobody is being wicked. They each have a stick and think that it goes first. It can be fun, and good ideas come out of it, once somebody agrees to go second.
+down: The shouting has stopped. Look and see if it is over, or only hiding. You may be working hard to keep everyone happy, and they would have liked a proper argument.
+asked: How do I get the family to agree on a holiday? | You will not. Give each of them one day to be in charge of, and take the sticks away at bedtime.
+apart: The Five of Wands is a noisy muddle that people get over. The Five of Swords is a fight that somebody wins, and it is worse.
+
+# Six of Wands
+means: You won, and people saw
+short: Success, being noticed | No applause, or needing it
+look: A rider with leaves on their head and a wreath on a stick. The people below have only got their faces in, and look very pleased. The horse did the walking.
+up: It went well and somebody noticed. Take the bow. If you say that it was nothing, you are telling them they have poor taste. Then thank the horse, whoever that was.
+down: It went well and nobody said a word. That stings. You can know that a thing was good without a hat. It is also worth asking who you have forgotten to clap for.
+asked: Shall I tell people about the prize? | Yes, once, in a clear voice. Then ask them something about themselves.
+apart: The Six is other people clapping. The Nine of Cups is clapping for yourself. The Chariot is still in the race.
+
+# Seven of Wands
+means: Standing your ground
+short: Holding on to what is yours | Tired of defending it
+look: One person on top of a hill, with a stick held across them. Six more sticks are coming up from below, and we cannot see who has them.
+up: You have something, and others would like it, or think that you should not have it. You are in a good place to say no. You do not need to win every argument. You only need to go on standing there.
+down: It has been a long day on a small hill. Some of them went home hours ago. You could be right and put the stick down as well.
+asked: They all think I am mad to turn down that promotion. | You are on the hill and they are not. You owe them one good sentence about it, and no slides.
+apart: In the Seven you stand and argue. In the Nine you have done it so long that you flinch. The Five is a scuffle on level ground.
+
+# Eight of Wands
+means: All at once, and fast
+short: Quick news, things moving | Delays, sent too soon
+look: Eight sticks fly through the air and there is nobody about. Below them is a river, and one small house where they are going to land.
+up: After weeks of nothing, it all comes in one morning. Messages, answers, a parcel, your cousin. Things are moving, and you need not push them. Answer while it is warm, and look twice at who you are sending it to.
+down: It is held up somewhere, or else it went too soon. A slow day gives you time to read it again. There is a word in the second line that you will want to change.
+asked: When will I hear about the house? | It does not give dates. It does say to have the papers in a pile by the door.
+apart: The Eight is news in the air. The Knight of Wands is a person in a rush. The Page of Swords is somebody passing it on.
+
+# Nine of Wands
+means: Tired, bruised and still here
+short: Hanging on, nearly there | On guard for nothing
+look: A bandage round the head, and a stick to lean on. The other eight are standing behind like a fence. They have been here a while.
+up: You have taken some knocks, and you know this road. There is one more go in you, and one more is probably what it needs. Then sit down. Being tired at this point does not mean you were wrong to start.
+down: You are ready for a fight that nobody else is coming to. The fence kept the trouble out, and then it kept the neighbours out. Take out one post and call it a gate.
+asked: Is it worth finishing this degree? | You are eight sticks in with a sore head. Do the ninth. Decide what you think of it from a chair.
+apart: The Nine is worn out by knocks. The Ten is worn out by carrying. The Seven still has some fight in it.
+
+# Ten of Wands
+means: You are carrying all of it
+short: Too much on your back | Putting some of it down
+look: Somebody bent double under a great load of poles, and nearly at the door. It is not certain that they can see the door.
+up: You said yes, and then yes again, and now look. You are strong, and people have noticed, and that is how it happened. You are not far from the house. But some of these could have gone in a cart, and some of them are not yours.
+down: It is slipping, so choose what falls. Putting a thing down is different from dropping it. Give one away today, to somebody who has two hands free.
+asked: Why am I always the one who organises Christmas? | Because in some year long ago you did it well. Hand over the potatoes. Then do not go and look at them.
+apart: The Ten of Wands is too much work. The Ten of Swords is too much, full stop. The Two of Pentacles still has both of them in the air.
+
+# Page of Wands
+means: Somebody keen, on day one
+short: Enthusiasm, a new hobby | All start and no finish
+look: A young person in a feathered hat stares at the leaves on top of a stick, as if it had just said something. There are pyramids, so they have come some way to do it.
+up: A beginner, with shining eyes. It could be a child, or you with a new hobby. They are not good at it yet and have not noticed, and it is rather lovely. It can also be a message that makes you want to get up.
+down: The kit is bought and the box is under the bed. There have been several boxes. Bored is all right, by the way. A lot of ideas come in through it.
+asked: My daughter wants a drum kit. | She wants it today, at any rate. Borrow one. If she is still at it when the neighbours write to you, buy it.
+apart: A Page is learning and a Knight is off doing it. The Page of Wands is keen, the Page of Swords is curious, and the Page of Pentacles does the homework.
+
+# Knight of Wands
+means: Off at a gallop
+short: Dash, adventure, boldness | Haste, a temper, half a plan
+look: The horse is up on its back legs and the cloak is flying. He is a splendid sight. He has not told anyone where he is going.
+up: Boldness, and a good deal of noise. Somebody is off, and it could be fun to go with them. If it is you, then go. This sort of energy does not keep. Take a snack.
+down: Dust, and not much road. Things were left behind, and some of them were people. If you slow down you will still get there, and the horse will still be speaking to you.
+asked: Shall I hand in my notice on Monday? | He would do it by phone from the saddle. Find out where the horse is going first. Then do it with a bit of style.
+apart: Both fast knights go too fast. The Knight of Wands does it for the ride. The Knight of Swords does it to be right.
+
+# Queen of Wands
+means: She walks in and the room warms up
+short: Confidence, warmth, sparkle | Dimmed, comparing yourself
+look: A big smile, lions on the chair and a sunflower in her hand. There is a black cat at her feet who has heard all her stories.
+up: Somebody who is at ease in their own skin, so other people relax too. They remember names, and they mean it. If it is you, wear the loud one. If it is somebody else, go and stand near them.
+down: The light is on, but low. You are looking sideways at what other people have. Or you have been the fun one all week, and tonight they will have to manage without. The cat likes you as you are.
+asked: How do I get through the reunion? | Go as her. Ask everybody what became of their terrible car. Leave before you are tired.
+apart: The Queen of Wands lights up a room. The Queen of Cups listens to one person in it. The King of Wands is telling the room his plans.
+
+# King of Wands
+means: A big plan, and the voice to go with it
+short: Leading, vision, nerve | Loud, and not listening
+look: He is leaning forward in his chair, as if he were about to tell you about it. There is a lizard beside his foot. It does what it likes.
+up: Somebody with an idea that is large enough for other people to stand in. They are good at beginnings and at speeches. If it is you, say it in one sentence and see who comes. If you work for him, you are the one with the list.
+down: He has stopped asking. He heard you, and then he said his own idea again, louder. It can happen to anyone with a good chair. Ask one question and wait for all of the answer.
+asked: How do I get the street to clean up the park? | Do not send a form round. Tell them what it will look like in June, and be there first with a rake.
+apart: The King of Wands has the idea. The Emperor has the rules. The King of Pentacles has the money.
+
+# Ace of Cups
+means: Your heart fills up
+short: Love, kindness, a new feeling | Running on empty
+look: A cup so full that it pours over into the pond. A white dove is on its way down to see. The hand did not fill it. It only holds it.
+up: A feeling has arrived and it is a good one. It may be love, or the smaller kinds, like being fond of a new neighbour. You have plenty of it. Say the nice thing out loud, today, to the person it is about.
+down: It is empty. You have been pouring for other people since breakfast. Nobody can do that for ever, and it is quite easy to put right. Begin with something you like, and do not share it.
+asked: I think I like somebody from the walking group. | The cup thinks so as well. You do not need a speech. Ask if they would like some of your flask.
+apart: The Ace is a feeling on its own. In the Two there is somebody else holding a cup. The Star is quieter, and has been through more.
+
+# Two of Cups
+means: Two people, and it clicks
+short: Friendship, a match, fairness | A small distance, keeping score
+look: Two people touch their cups together. They are level with each other, and each is looking at the other and not at the cup.
+up: Somebody gets the joke. This is a new friend, a love, a good partner in business, or an old quarrel made up. It works because it is even. If you are both waiting to be asked, one of you will have to be brave, with cake.
+down: A cup has moved a little further away. Neither of you did it on purpose. You may be counting who rang last, and so are they. Ask how they are and listen to all of it.
+asked: Should I go into business with my neighbour? | You like each other, which is a good start and rare. Now talk about the money, while you still do.
+apart: The Two is liking. The Lovers is choosing. The Three of Cups is too many people for a secret.
+
+# Three of Cups
+means: Friends, and no agenda
+short: Friends, fun, a toast | Gossip, a crowd, a long morning
+look: Three friends hold up three cups in an orchard. There are pumpkins at their feet, so the work is done for the year.
+up: People who are pleased for you. It does not take a reason, or a good carpet. If you have been doing too much on your own, this is the card that rings the doorbell. Your friends are funnier than you remember.
+down: One is missing, or there is one too many. There may be some gossip about, and you may be holding it. It could also be Friday, and you would rather be in bed, which is not a sad thing.
+asked: What do I need this month? | Not a new diary. Ring the two people who make you laugh until it hurts, and settle a date before you put down the phone.
+apart: The Three is friends for their own sake. The Three of Pentacles is people who are good at working together, and may not know each other's birthdays.
+
+# Four of Cups
+means: Something is on offer, and you have not looked
+short: Bored, turning things down | Looking up again
+look: Arms folded, eyes down, with three cups in front. A hand has come out of a cloud with a fourth. It must be getting tired.
+up: Fed up, in a flat sort of way. Nothing you have looks interesting, and nothing you see in shops does either. That happens. But somebody is holding a thing out to you, and you are going to have to lift your head to see it.
+down: You have had enough of sitting under trees. Things have begun to look interesting again, perhaps only a little. Say yes to the next small one, before you can fold your arms.
+asked: Why does nothing on my list appeal to me? | It is an old list. What did somebody suggest last week, that you did not even bother to say no to?
+apart: The Four is bored. The Five is sad. The Eight is so tired of it that they have got up and gone.
+
+# Five of Cups
+means: Three are spilt, and two are standing
+short: Loss, regret | Turning round, picking up
+look: A figure in black, looking at three spilt cups. Two full ones are standing behind. There is a bridge over the river, whenever it is wanted.
+up: Something went wrong and it was worth being sad about. The card does not hurry you. It only points out that you are counting the wet ones. When you can, turn round. The two have not gone anywhere.
+down: The floor is nearly dry. You keep going back to look, out of habit. Get a cloth, and then get the two. Two is enough to ask somebody round.
+asked: I did not get the part. What do I do? | Be cross until Sunday. Then ring the two people from the auditions that you liked.
+apart: The Five of Cups is sad about what has gone. The Five of Pentacles is left out in the cold. The Three of Swords has only just happened.
+
+# Six of Cups
+means: An old photo and the smell of cut grass
+short: Childhood, old friends, kindness | Living in the past
+look: Two children in a garden, and one is giving the other a cup of flowers. The house behind is very big. They always are, when you are small.
+up: Something from long ago is kind to you. An old friend, a place, a game you were good at when you were nine. It is a card for small gifts that nobody is counting. Do one thing that you used to love, badly if need be.
+down: The past is lovely, and you cannot cook in it. It was not that sunny, either. Keep the one thing that you really look at, and let the box go.
+asked: Should I write to my best friend from school? | Yes. Begin with the thing with the goat. They will remember it differently, and that will be the second letter.
+apart: The Six looks back and smiles. The Five looks back and cries. The Ten of Pentacles is the family you still have to have lunch with.
+
+# Seven of Cups
+means: So many lovely things, and a dragon
+short: Choices, daydreams | The fog clears, one thing chosen
+look: Seven cups on a cloud. One has a castle in it, and one has a dragon. The person has both arms up and has not picked any.
+up: You could do anything, so you are doing nothing, and it is very nice up there. Some of these are real and some are steam. Nobody can tell from the ground. Pick one and look inside.
+down: The cloud has gone, and there are two cups on the table. That is easier. You may miss the others a bit. They were never going to need washing up.
+asked: Shall I be a baker, a guide, or go back to college? | Ask each of them what happens on a wet Wednesday morning. One of these is a dragon.
+apart: The Seven has too many choices. The Two of Swords has two, and has shut its eyes. The Moon cannot see what the choices are.
+
+# Eight of Cups
+means: Walking away from something good enough
+short: Leaving, looking for more | Half gone, or staying to be polite
+look: Eight cups, stacked with care, and nothing the matter with any of them. Somebody is going off up the hill with a stick, under the moon. They did not slam the door.
+up: You have had enough of it, although it is fine. That is harder to explain than a disaster. It may be that you want something you cannot name yet. You are allowed to go and look. It was kind of you to do the stacking.
+down: You are halfway up and looking back. Going back is not a defeat, and neither is going on. Give it one more honest week, and pay attention to how you feel on the Thursday.
+asked: Can I leave the committee after twelve years? | You have stacked the cups. Tell them in person, give them a month, and do not leave a note about where things are kept.
+apart: In the Eight of Cups you walk away. In the Six of Swords you are taken across. In the Five of Cups you cannot leave yet.
+
+# Nine of Cups
+means: You got what you wanted
+short: A wish come true, contentment | Smug, or nearly satisfied
+look: The arms are folded and the face is very pleased indeed. The cups are up on show where nobody could miss them.
+up: Some readers call this one the wish card. You have what you asked for, or you could have it by asking, out loud, in words. It is fine to like your own shelf. You need not explain it to anybody.
+down: It came, and it is the wrong size. Or it is just right, and you have told everyone about it twice. An itch at this point is normal. Try sharing the shelf.
+asked: Will I be happy if I get the allotment? | You will be happy and muddy. Notice that you did not say anything about vegetables. It was the shed you wanted, wasn't it?
+apart: The Nine is one contented person. The Ten is a contented household. The Four of Pentacles also has a full set, and is not enjoying it.
+
+# Ten of Cups
+means: Everyone is in the garden, and it is a rainbow
+short: Home, family, belonging | A tight frame, a perfect picture
+look: A row of cups along a rainbow, and the family underneath with their arms in the air. Nobody is looking at the cups.
+up: These are your people. They may be odd. It says family, and yours can be one that you picked. The moment will not last, being a rainbow, so put the phone away and look at them while it does.
+down: The picture is lovely, and it is rather tight at the edges. You are working on a perfect day and they only wanted some toast. Mend one small thing with one of them. It need not be mentioned again.
+asked: How do I make this a good Christmas for the children? | They will remember the year that the dog ate the ham. Leave room for that sort of thing.
+apart: The Ten of Cups is how a family feels. The Ten of Pentacles is what it owns, and who gets the clock.
+
+# Page of Cups
+means: There is a fish in the cup, and it is chatty
+short: A sweet idea, a kind message | Shy, sulky, all at sea
+look: A fish has looked out of the cup. The Page does not scream or fetch somebody. The Page listens.
+up: Something small and strange has turned up, and it means well. An odd idea, a shy message, a poem on the back of a receipt. Do not ask it to be useful. Say hello back.
+down: The fish has gone to the bottom. You may be sulking, which is asking for something in a very slow way. Or you were too shy to answer. Draw it badly and show it to one person.
+asked: I have been writing little songs. Is that silly? | Very likely. Sing one to somebody who loves you, and see if the fish comes up again.
+apart: The Page of Cups is given a feeling and is surprised by it. The Knight has rehearsed his. The Fool is surprised by everything.
+
+# Knight of Cups
+means: Somebody has come a long way with a full cup
+short: Romance, an invitation, charm | Lovely words, no follow-up
+look: He has wings on his helmet and is riding along the river at a walk. If he went faster he would spill it.
+up: An offer made with feeling. Flowers, a letter, a long look, and somebody who turns up in the rain. He means it, every word. If it is you, write the thing and then send it, as he sometimes forgets.
+down: A lot of sighing and not much horse. The idea of it is lovelier than the thing. One small promise that is kept would do more than a poem. So would being on time.
+asked: He says that he wants to try again. | It is a beautiful cup, and he has carried it carefully. Ask him what is going to happen on Thursdays.
+apart: The Knight of Cups brings you his feelings. The Knight of Pentacles mends your gate and does not mention his.
+
+# Queen of Cups
+means: She can tell how you are by the doorbell
+short: Kindness, listening, feeling | Soaked in other people's troubles
+look: She sits at the edge of the sea in a chair like a shell. Her cup has a lid on, and she is holding it with great care.
+up: Somebody who listens to the end, and does not tell you what they would have done. You may need one. You may be one, and somebody has noticed. Listen first. You will find that a good half of it does not need mending.
+down: You are carrying a lot of rain, and most of it fell on other people. The lid is there for a reason. Shut a door, run a bath and tell nobody.
+asked: What can I do for my friend? She is having a horrible time. | Take the soup, and do not take the advice. If she wants to talk about curtains, talk about curtains.
+apart: The Queen of Cups feels it with you. The Queen of Swords tells you the truth about it. On a bad day you would like them in that order.
+
+# King of Cups
+means: A rough sea and a steady chair
+short: Calm, kindness under pressure | Bottled up, about to boil over
+look: His stone throne is out on the waves. There is a fish jumping at one side and a ship at the other. He has not spilt a drop.
+up: He can feel all of it and still steer. This is the one to have beside you in a crisis, and it is what you could be tonight if you keep your voice low. You do not have to stop the sea. You have to stay in the chair.
+down: The lid is on, and it has started to rattle. It is going to come out at the wrong dinner. Say that you are cross while you are still only a bit cross.
+asked: How do I stop rowing with my teenager? | You cannot, since it takes only one. You can be the one who does not get louder. Go back later, when the tide is out.
+apart: The King of Cups is calm and feels everything. The King of Swords is calm and would like to see the figures.
+
+# Ace of Swords
+means: One clear thought
+short: Truth, a clear mind | Fog, a word that cut
+look: A hand holds up a sword with a crown on it, over some very sharp mountains. There are leaves as well, to be fair to it.
+up: You see it now. The right word, the real reason, the thing that was the matter with paragraph two. It is a fine feeling. Say it once, plainly, and remember that it is sharp at both sides.
+down: The thought is somewhere in the fog. Do not go swinging about for it. Or you have said it already, and it was true, and it went in further than you meant.
+asked: How do I tell them that I am leaving? | In one sentence, and early in the conversation. The rest of it is only wrapping.
+apart: The Ace of Swords is knowing. The Ace of Wands is wanting. If you know and do not want to, you have both, and one is upside down.
+
+# Two of Swords
+means: Not choosing, with both eyes shut
+short: A decision put off, stalemate | The blindfold slips, you choose
+look: A blindfold, crossed arms and two long swords held up. It is very balanced. Try it with two umbrellas and see how long you last.
+up: You have two choices and you are not looking at either. For one night that is wise. After that your arms begin to shake, and holding it off becomes harder work than deciding. Toss a coin, and notice which way you hope it lands.
+down: One eye is open, and you have seen. You may have asked ten people so that you would not have to say it yourself. If they really are as good as each other, then you cannot get it wrong.
+asked: Should I tell my friend what I heard? | You want somebody to say that you need not. Would you want to be told? You answered that quite quickly.
+apart: The Two of Swords will not choose. The Seven of Cups cannot, because they are all so nice. The Four of Swords is only having a rest.
+
+# Three of Swords
+means: That hurt
+short: Heartbreak, hard truth | Mending, an old ache
+look: A heart, three swords and some rain. It is the plainest picture in the pack. Nobody has ever had to look this one up.
+up: Something has hurt you, or you have found out a thing you would rather not have known. It is allowed to hurt. You do not need to be wise about it today. The rain is on the card as well, and rain is a thing that stops.
+down: It is getting better, and it itches. You keep pressing it to see. Before long you will be able to tell it as a story, and one day there will be a joke in it.
+asked: How long will I feel like this? | It does not say. It says that you are right to. Eat something, and ring the friend who does not give advice.
+apart: The Three of Swords hurts now. The Five of Cups is the long sad time after it. The Nine of Swords hurts and has not happened yet.
+
+# Four of Swords
+means: Lying down on purpose
+short: Rest, a pause | Up too soon, a rest that is not
+look: A knight in full armour is having a lie down. The swords have been put away. There is a coloured window, and nothing on the card is urgent.
+up: Rest, and it means it. Not a different sort of work. You have been fighting something, perhaps only the week. The swords will all be there afterwards. Nothing will catch fire in an hour.
+down: You got up too soon. Or you went to bed and took the telephone, and lay there reading about other people's kitchens. Do half a day. Go gently.
+asked: What am I doing wrong with this project? | You are doing it on a Sunday. Stop until Tuesday, and it will look different, or at any rate smaller.
+apart: The Four of Swords is a rest. The Hanged Man is a wait. The Ten of Swords is also lying down, and it was not the plan.
+
+# Five of Swords
+means: You won, and now you eat alone
+short: A win that cost too much | Making up, letting it go
+look: One person has the swords. Two others are walking off along the shore with their heads down. It is hard to say who had the better afternoon.
+up: Somebody has won an argument, and that is all they have won. Perhaps you were right. You may have said the clever thing when the kind thing was just as near. If you are one of the pair walking away, keep walking. It is a good move.
+down: The fight is done and the sulk is not. You go on winning it in the shower. Give one of the swords back. It need only be a small one, and it need only be five letters long.
+asked: Do I tell him I was right all along? | He knows. It is the reason he is over there. Ask him if he has eaten.
+apart: The Five of Swords leaves a bad taste. The Six of Wands is a win that everyone enjoys. The Seven of Swords did not stay to fight.
+
+# Six of Swords
+means: Moving on, slowly, in a small boat
+short: A crossing, calmer water | Rowing while tied up
+look: A boat on flat water, with a hooded figure and a long pole. Six swords are standing up in the front of it. They have not been left behind.
+up: You are getting away from it, and it is not exciting. No trumpets. The water is smoother on this side, and that is how you can tell. You have brought some of the trouble with you, and you will find there is less of it as you go.
+down: You are rowing hard, and the boat is tied to the bank. Look for the rope before you blame your arms. It may be a promise, or a set of keys that you never gave back.
+asked: Will I feel better in the new town? | Not on the first day, among the boxes. It is a slow boat. Count how often you think about the old place, and see if the number goes down.
+apart: The Six of Swords is leaving something that hurt. The Eight of Cups is leaving something that was perfectly all right.
+
+# Seven of Swords
+means: Tiptoeing off with most of it
+short: Slyness, a quiet exit | Owning up, being found out
+look: Somebody creeps away from the tents with an armful of swords, looking over a shoulder. Two are left behind. You cannot carry everything.
+up: Something is not being said out loud. A small fib, a side door, a clever way round. It is not always wicked, and you do not have to tell everybody everything. But look at who would mind if they knew.
+down: It is coming out, a bit at a time. It is easier to carry nothing than to carry five swords and a story. Put them back. Most people will be decent about it, and some of them did it last year.
+asked: Can I take a day off and say that I am ill? | You can. You will spend it looking over your shoulder. How would it be to ask for the day?
+apart: The Seven of Swords keeps it from other people. The High Priestess keeps it for them. The Moon does not know that there is anything to keep.
+
+# Eight of Swords
+means: It looks like a cage
+short: Feeling trapped | Seeing the gap, walking out
+look: A blindfold, a ribbon, and a row of swords behind. The knot is a bow. There is nobody on guard, and nothing at all in front.
+up: You feel that you cannot. Every way you think of has a sword in it. From here we can see that there is a good deal of beach. You need not see all the way out. Take one step to the side and feel about.
+down: The blindfold is off, and it is bright. You are free, and still standing in the same spot out of habit. You have got out of one of these before. Walk as if you had meant to all along.
+asked: I cannot leave this job. | Say why, out loud, one reason at a time. Some of them are swords. Some of them will turn out to be ribbon.
+apart: The Eight feels stuck and is not. The Hanged Man is stuck and does not mind. The Devil is having too good a time to try.
+
+# Nine of Swords
+means: Three in the morning, and thinking
+short: Worry, a bad night | Morning, a worry shared
+look: Somebody sits up in bed with their face in their hands. The swords are all on the wall, where they are hurting no one. There are roses on the quilt.
+up: Worry. It has gone round so many times that it has worn a path. Most of what you are afraid of has not happened, and the rest will be easier to deal with in socks. Write it down and put out the light. If it is like this every night, tell somebody who can help.
+down: It is getting light outside, and it was smaller than it looked. Tell one person over breakfast. It is quite likely they have the same one.
+asked: What if I made a mistake on the form? | Then somebody will write to you, and you will fix it. You were not going to be able to do anything about it at three in the morning, not even with a torch.
+apart: The Nine is afraid of what might happen. The Ten is what it is like when it has. The Moon is not sure what it is afraid of.
+
+# Ten of Swords
+means: Well, that is all ten
+short: Rock bottom, it is over | Getting up, telling the tale
+look: Somebody is flat out on the ground with ten swords standing in a row. It is a bit much. Behind them the sun is coming up.
+up: It has gone as wrong as it is going to go. There are only ten in the pack, and here they are. Let it be over. You do not have to learn from it this week. The best thing on this card is right at the back, and it is yellow.
+down: You are sitting up. Look at you. It still hurts, and you may have started to polish the swords a little for when you tell people. That is fine. Pull out one a day.
+asked: My talk went horribly. What now? | That was it, that was the worst one. All your other talks will be better than that. Get up when you like.
+apart: The Ten of Swords is flat on the ground. The Tower is the bang that came before. Death is a good deal calmer than either.
+
+# Page of Swords
+means: Sharp eyes and a lot of questions
+short: Curiosity, a quick mind | Gossip, all talk
+look: A young person on a windy hill, looking hard at something we cannot see. The hair is going one way and they are looking the other. There are birds about.
+up: Somebody who wants to know, and is not shy about it. It is a good card for studying, for reading the small print and for asking why it has to be on a Tuesday. Curious is better than sure. Ask one more, and then listen.
+down: All talk, and the wind is up. Something has been passed on that should not have been, or was not true. You can change your mind out loud. People find it very refreshing.
+asked: Is it rude to ask what they are paying the others? | It is a question. The worst that can come back is a cough. Ask it as if you wanted to know, and not as if you wanted to win.
+apart: The Page of Swords asks. The Knight tells. The King writes it down and gives you a copy.
+
+# Knight of Swords
+means: Straight at it, with the visor down
+short: Speed, directness, a charge | Rash words, the wrong windmill
+look: The horse is flat out and the sword is up. The visor is down, so he can see roughly as much as you can through a letter box. There is a windmill.
+up: Get to the point. It is a good point, and somebody ought to make it. Do the hard one first, before breakfast if you like. He is very useful, so long as he is facing the right way.
+down: He answered before they had finished asking. He was quick, and it was the wrong windmill. Count to ten and use all the numbers.
+asked: Shall I reply to that rude email now? | Write it now. Write all of it, with the visor down. Then go for a walk, and send a different one.
+apart: The Knight of Swords charges with an argument. The Knight of Wands charges because it is Saturday. The Ace of Swords has made its point and put the sword away.
+
+# Queen of Swords
+means: Kind, clear and not fooled
+short: Honesty, good sense, a clear no | Coldness, a sharp tongue
+look: She is not young. She has a sword in one hand and is holding out the other. There are butterflies on her chair, for those who look.
+up: Somebody who will tell you that it does not suit you, and help you to find one that does. She has seen this before. If it is you, be brief. No is a whole sentence, and you may leave it there.
+down: The words have gone cold. You may be marking people out of ten. When somebody like this is sharp, it is often an old hurt with its coat on. Say one nice thing first, and put the kettle on.
+asked: How do I get out of being a bridesmaid? | By saying so, this week, kindly, with no story about a bad knee. She will be cross for one day. The knee would have gone on for months.
+apart: The Queen of Swords is honest with you. The Knight of Swords is honest at you.
+
+# King of Swords
+means: He has read all the rules, twice
+short: Fairness, logic, a clear head | Clever, cold, sure of himself
+look: He sits facing us with his spectacles on, a sword in one hand and a big book open on his knee. You had better have brought the receipt.
+up: A cool head. A lawyer, a teacher, a referee, or you with a sheet of paper and a line down the middle. He will listen to both sides and tell you what he thinks and why. He may not think of asking how you feel, so mention it.
+down: He is using long words at you, and he is in a bad mood. Being clever is not the same as being right. If you are the one doing it, try explaining it as you would to a child. Children notice when you do not know.
+asked: The garage says it is my fault. Is it? | Read what you signed. Write down the dates. Then be polite, exact and rather boring, until they give in.
+apart: The King of Swords decides by the book. Justice is the book. The Emperor has not read it, and it is his house.
+
+# Ace of Pentacles
+means: One good coin, or one good seed
+short: A real chance, a start | Missed, or a false bargain
+look: A hand with a gold coin, over a garden with lilies in it. There is a gate in the hedge. It does not look locked.
+up: A chance that you can hold in your hand. A job, a bit of money, a cutting from somebody's garden. It is small and it is real. Plant it, and do not dig it up on Wednesday to see how it is getting on.
+down: It has rolled under something. Or it is a bargain, and there are three at home already. Waiting costs nothing this week. Look in the pockets of the old coat.
+asked: I have a little money from my gran. What shall I do with it? | The cards do not know about money, so ask somebody who does. The gate is worth thinking about, though. What would she have liked to see you walk into?
+apart: The Ace is a start that you can touch. The Page of Pentacles is somebody studying it. The Ace of Wands is only an idea, and you cannot spend those.
+
+# Two of Pentacles
+means: Two things in the air, and you are dancing
+short: Juggling, keeping going | One dropped, too much at once
+look: A dancer in a tall red hat, on one foot, with a coin in each hand and a ribbon between them. Behind there are ships on enormous waves. They look all right too.
+up: You are managing. It is not tidy, but it stays up, and you are better at it than it feels from inside. Two is your number. When somebody hands you a third, smile and keep dancing.
+down: One is on the floor. It bounced, and no one saw. It may be the diary that is too much, and not the work. Put one of them on the table until Monday.
+asked: Can I do the course while the baby is small? | People do. They do it on one leg. Decide now which of the two you will drop on a bad day. You know which, so say so to somebody.
+apart: The Two of Pentacles keeps them both up. The Two of Swords has shut its eyes. Temperance pours them into one another.
+
+# Three of Pentacles
+means: Good work, with other people in it
+short: Teamwork, craft, being good at it | Crossed plans, nobody in charge
+look: One is on the bench, and two are holding up the drawing. They are all looking at the paper, and nobody is looking at themselves.
+up: You each know a different bit of it. This is the pleasure of a job done properly, with people who also care about the edges. Show them your part while it is still half done. That is when it is any use.
+down: Everyone is working hard on a different church. Nobody has said who has the drawings. It is a quick thing to ask, and people are always glad that somebody did. It may also be that you can do this part on your own.
+asked: How do we get the school play finished? | One person knows wood, one knows paint and one knows the caretaker. Put them round the same piece of paper, tonight.
+apart: The Three is learning the job from each other. The Eight is learning it by yourself, over and over. The Three of Cups is what you do afterwards.
+
+# Four of Pentacles
+means: It is safe, and you are sitting on it
+short: Saving, holding on tight | Letting go, or an open purse
+look: He has a coin in his arms, one on his crown and one under each foot. It is all quite safe. He cannot get up.
+up: You have some, and you mean to keep it. That is sensible, up to a point, and well done for saving. But your arms are full, and nobody can shake your hand. It may be money. It may be the good plates.
+down: The grip has come loose. Either it is a relief, and you are giving things away, or it is a hole in a pocket. Count it once. After that, stop counting.
+asked: Should I lend my cousin the tent? | What are you saving it for? If you lend it, think of it as a present, and be surprised if it comes back.
+apart: The Four holds on. The Six hands it out. The Nine of Pentacles has as much, and is enjoying the garden.
+
+# Five of Pentacles
+means: Cold out, and there is a light on
+short: A hard time, feeling left out | The snow stops, help accepted
+look: Two people trudge through the snow, past a bright window. They are looking at the ground. The door must be round the side somewhere.
+up: Things are thin, or you feel shut out. It is a real cold and nobody ought to say that it is not. But there is a light on, and you have walked past it. Asking for help is hard. The people inside are often hoping that somebody will knock.
+down: The snow is stopping. You may have got so used to being cold that you still have your coat on indoors. Someone would like to help and does not know how to say it. Say yes to the soup.
+asked: I do not want to tell them I am short this month. | No. Nobody wants to. Tell the one who has been short themselves. You know which one that is, because they never boast about their holidays.
+apart: The Five of Pentacles is going without. The Five of Cups has lost something. In the Six of Pentacles somebody has opened the door.
+
+# Six of Pentacles
+means: Giving, and being given to
+short: Help, sharing, a gift | Strings attached, a debt
+look: Somebody in a gold hat is giving out coins, with a pair of scales in the other hand. Two people are on their knees. Which of the three did you look at first?
+up: There is enough to go round, and somebody is sharing it. Whichever you are today, you will be the other one some day. If you are giving, do it and look away. If you are being given it, say thank you, and leave out the speech about paying it back.
+down: It is a loan in a party hat. There is a string on it, or somebody mentions it at dinner. You can take help and owe nothing. You can also pay back the small one today and feel a good deal taller.
+asked: My parents have offered to pay for the course. Do I take it? | Look at the scales, and ask what they are hoping for. If they say nothing, and mean it, take it and be brilliant.
+apart: The Six is one person helping another. The Three is people working side by side. Justice also has scales, and does not hand anything out.
+
+# Seven of Pentacles
+means: Leaning on the spade, looking at beans
+short: Patience, taking stock | Not worth it, or too soon to tell
+look: A gardener has stopped digging to look at a tall plant with coins on it. It is doing well. You would not know it from the gardener.
+up: You have worked, and now it has to grow, and it will not do it while you stare. Things are going better than they were in March. It is a good moment to ask if this is the plant you want, before you water it for another year.
+down: A great deal of digging, and one bean. You may be staying because you have stayed. The soil that you have learned about is yours to keep, even if you pull this one up.
+asked: I have been learning Welsh for a year. Is it working? | Read something you could not read last winter. That is your bean. Now water it, and go indoors.
+apart: The Seven stops to look. The Eight has its head down. The Three of Wands is also waiting, but the thing has gone out to sea.
+
+# Eight of Pentacles
+means: Doing it again, a bit more neatly
+short: Practice, a craft, steady work | Dull work, polishing the wrong bit
+look: A craftsman at a bench is hammering a star into a coin. The finished ones hang beside him in a line. You would have trouble telling them apart, and he would not.
+up: This is how people get good at things. There is no secret, which is a disappointment to everybody. You do it, and then you do it again. Look at the first one that you made and you will see how far you have come.
+down: Busy, and not quite sure what at. You are sanding the back of the drawer. Or it is only a job, and that is allowed, and it stops at five o'clock.
+asked: How do I get better at drawing? | Oh dear. You know this one. Draw the same teapot eight times.
+apart: The Eight is practice. The Three is teamwork. The Page of Pentacles has bought the notebook.
+
+# Nine of Pentacles
+means: A good garden, and all your own work
+short: Independence, comfort, enjoying it | Lonely comfort, too much dusting
+look: Somebody in a splendid robe among the vines, with a bird on their glove. The person is alone, and quite happy about it. There is a snail on the path.
+up: You made this. It might be a home, or a way of living, or an evening with nobody in it. You can look after yourself, and you have. So sit in it. Do not weed. The snail has the right idea about the pace.
+down: Nice things, and a lot of dusting. You may be working long hours to pay for the shed that you never have time to sit in. It could also be a bit quiet. Ask somebody over the gate.
+asked: Is it odd that I like living alone? | There is a card for it, and it is one of the pretty ones. Have people round when you want to, and enjoy it when they go.
+apart: The Nine is comfortable alone. The Ten comes with relatives. The Hermit is alone as well, and has not brought a cushion.
+
+# Ten of Pentacles
+means: Old walls, old dogs and a full table
+short: Family, home, what lasts | A row about the clock
+look: A white-haired grandparent sits between two pillars with a dog on each side. The family is behind. They have all been coming here for years.
+up: This is the long view. Houses, families, recipes, a business with your name on it, anything that was here before you and will be here after. Ask the oldest person how they did it. Bring a notebook, and some time.
+down: There is a will, so there are cousins. It may be about money, and it may really be about who was the favourite. You could also be keeping a lot of things because somebody else kept them. You can start a tradition of your own.
+asked: Should I take over the family shop? | Ask the dogs. Failing that, ask what your grandmother complained of most. If you could bear that, think about it properly.
+apart: The Ten of Pentacles is what a family has. The Ten of Cups is how it feels. The King of Pentacles did it all himself, and will tell you so.
+
+# Page of Pentacles
+means: A beginner with a notebook
+short: Study, a careful start | Putting it off, never starting
+look: A young person in a field is holding up a coin and really looking at it. There is a book in the belt, for writing things down.
+up: Slow, serious and pleased. This is somebody learning one small thing from the bottom. It is not a showy card. Slow learners keep it for longer, and they are the ones you want when the boiler goes. A useful letter about work, perhaps, or a course.
+down: The course is paid for, and the book is like new. You may be waiting until you are good before you begin. Do the next page. Only the page.
+asked: I want to learn to sew. Where do I start? | With one straight line on an old pillowcase. Then another one beside it. Write down what went wrong, since you have the notebook.
+apart: The Page of Pentacles studies it. The Page of Wands is waving it about. The Eight of Pentacles has been doing it for years.
+
+# Knight of Pentacles
+means: The horse is standing still, and so is he
+short: Steady, reliable, thorough | Stuck, dull, stubborn
+look: The heaviest horse in the pack, in the middle of a ploughed field, not moving. He is looking at his coin. He will go when he is ready.
+up: He said that he would do it and he will, on the day he said, with the proper screws. Nobody writes songs about him. Do a little every day and do not make a speech. You may have somebody like this already, and have forgotten to say thank you.
+down: He is stuck in a field and has excellent reasons. It is the same sandwich again. Patience is a fine thing. So is changing the cheese.
+asked: How do I pay off my card? | He would do the same dull amount on the same dull day until it was gone. If it is more than you can manage, there are people who help with debt for nothing. Ring them. He would.
+apart: The other three knights are on the way somewhere. This one is staying to do the job.
+
+# Queen of Pentacles
+means: There is soup on
+short: Comfort, care, good sense | Looking after the house, not yourself
+look: She has a coin in her lap, a pot steaming beside her and a rabbit at her feet. There are roses. You could stay all afternoon, and people do.
+up: Practical kindness. She does not ask you how you feel. She finds you a chair, and it is out of the draught. If it is you, then you make a place feel like home, and you should try sitting down in it. Cook something. Eat it at the table.
+down: The house is tidy and the queen is not. Worry is not a kind of housework, though it is just as tiring. Good enough is good, and it is also enough. Leave the dishes.
+asked: I am starting in a new office. How do I fit in? | Take biscuits. Find out who has the key to the cupboard. In three weeks they will not remember what it was like without you.
+apart: The Queen of Pentacles brings a blanket. The Queen of Cups asks why you are cold. The Empress has a whole field, and people to pick it.
+
+# King of Pentacles
+means: He has done well, and the chair is comfortable
+short: Success, security, generosity | Greed, more than enough
+look: He is covered with grapes. There are bulls on the chair and a castle behind. The coin is down by his foot, where he seems to have forgotten about it.
+up: Somebody who has made a good thing and is easy about it. He gives sound advice, slowly, and there is usually lunch. If it is you, enjoy it. Buy the good boots. Remember that enough is an amount, and you may have passed it.
+down: A lot of gold and nobody to play with. He knows what it all cost, and he will tell you. Give away something that you like, and see how your hand feels afterwards.
+asked: How do I ask my boss for more money? | Choose after lunch. Bring one page with what you have done on it. He respects a person who knows what a thing is worth, and he does not mind a silence.
+apart: The King of Pentacles has built it. The King of Wands is describing it. The Four of Pentacles is afraid that somebody will take it.

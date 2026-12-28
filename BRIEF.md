@@ -19,12 +19,13 @@ A visit to a reader, in a browser, on a computer or a phone. You sit down, think
 - A choice of pack, the cartridge's among them. Michael chose the linocut look, and all 78 are done. The scenes are the old ones, told our own way.
 - A pack for each reader: Sideshow in linocut for Cheeky, Kitchen Table in storybook paint for Warm, Small Hours in gold ink for Mysterious. Any pack goes with any reader. All three print on A4 or US Letter, eight cards to a sheet, with backs.
 - Cards laid out by hand, from a real pack, can be given to a reader.
+- A beginner's book, 200 pages of A5 (2026-12-28). Each card has two pages, the Kitchen Table painting facing its words, with the same card from the other two packs beside them. Before that come how to look at a card, what to ask, and readings of one, three, five and ten, one of them told from start to finish. After it, the history, whether it works, and games.
 - Saved readings, with the question and a note. They are kept in the browser and nowhere else, and can be printed or taken away as a file. The cartridge page's files load here too.
 
 ## Next, *proposed*
 
 1. **More readers.** ASTRON has ten storytellers, a pirate and a grandmother among them. Each needs about 74 lines here for the summing up.
-2. **More for each card**: light, truth and shadow, as NUMERON has, what is in the picture, its history, and where the traditions disagree. Words of its own for the Celtic Cross.
+2. **More for each card**, at the table. The book has what is in the picture, both ways up, a question answered, and the cards it is easily mixed up with. A page for each card on the site could use the same words. Still to write: words of its own for the Celtic Cross.
 3. **A reading written live** by a language model, only for somebody who brings their own key, with a plain note that the cards and question leave the computer.
 4. **A desktop version**, as the other two have.
 
