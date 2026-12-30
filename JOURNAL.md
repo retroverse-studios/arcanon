@@ -55,3 +55,5 @@ Each reader starts with their own pack, and any pack can be used with any reader
 **The Devil's guests.** Seen large, the two laughing guests on Kitchen Table's Devil looked like children, with wine and chains. Nobody had noticed at the size of a card. They were painted again as an old couple, and the sheets to print were made again.
 
 **What went wrong.** Chrome had shrunk every page by a little over one percent, because the coloured lines in the contents stuck out at the side. The check that was meant to catch it, copied from ESPERON's book, asked for the wrong edge and passed. It is mended in both. ESPERON's own book had come out at the right size.
+
+**2026-12-30, for fun.** Michael asked for it to be plain, in every Fortune Machine, that this is for fun, and to say it in the same way in all of them. The front page's "What is fair, and what is for fun" is called "What this is" now, and starts with the same words as the other six.
