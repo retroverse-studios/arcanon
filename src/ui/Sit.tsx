@@ -20,6 +20,7 @@ export function Sit({ wishes, onChange, onReady, onOwn }: { wishes: Wishes; onCh
             <input value={wishes.asked} maxLength={140} autoComplete="off" placeholder="You can keep it to yourself" onChange={(e) => set({ asked: e.target.value })} />
           </label>
           <button className="go">Take the cards</button>
+          <p>For fun: it predicts nothing.</p>
         </div>
       </div>
       <fieldset className="who">
