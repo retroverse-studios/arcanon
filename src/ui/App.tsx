@@ -178,7 +178,7 @@ export function App() {
       </main>
       {done && <Paper reading={reading} deck={deck} asked={wishes.asked} note={mine} when={day(kept?.saved ?? new Date().toISOString())} />}
       <footer>
-        <p>The shuffle is fair. The meaning belongs to the tradition, and there is no scientific evidence that tarot works. It is for fun, and nothing here predicts anything.</p>
+        <p>The shuffle is fair. The meaning belongs to the tradition, and there is no scientific evidence that tarot works. It is for fun, and nothing here predicts anything. Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/arcanon/issues">tell us</a>.</p>
         <p>Made by <a href="https://retroverse.studio/">RetroVerse Studios</a> with the help of generative AI models: <a href="https://github.com/retroverse-studios/arcanon/blob/main/AI-USE.md">how</a>. There is a small <a href="https://arcanon-2600.retroverse.studio/">ARCANON for the Atari 2600</a> too.</p>
       </footer>
     </>
