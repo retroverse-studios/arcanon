@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import cases from './cases.json';
 import { CARDS, VOICES, fromDigits, part, toDigits, verdict } from '../src/core/reading';
 import { reader, sumUp } from '../src/core/reader';
+import { CARTRIDGE, PARTS, READERS, parse } from '../src/core/readers';
 import { below, shuffle } from '../src/core/shuffle';
 import { ORDER, SPREADS } from '../src/core/spreads';
 
@@ -31,6 +32,14 @@ describe('links', () => {
     expect(toDigits(r)).toHaveLength(31);
     expect(fromDigits(toDigits(r))).toEqual(r);
   });
+  it('name a reader that the cartridge does not have', () => {
+    for (let voice = 0; voice < READERS.length; voice++) {
+      const r = { spread: 1, voice, cards: shuffle(78, true).slice(0, 3) }, link = toDigits(r);
+      expect(link).toMatch(voice < CARTRIDGE ? /^\d+$/ : new RegExp(`^\\d+-${READERS[voice]!.id}$`));
+      expect(fromDigits(link)).toEqual(r);
+    }
+    for (const t of ['1555000000000000-pirate', '1155000000000000-cheeky', '1155000000000000-nobody', '1155000000000000-', '-pirate']) expect(fromDigits(t), t).toBeNull();
+  });
   it('that no table could deal are refused', () => {
     for (const t of ['', 'abc', '104000000000000', '0040000000000000', '7040000000000000', '1156000000000000', '1600000000000000',
       '1040001000000000', '2004005006000000', '6040000000000000', '20040100000000001']) expect(fromDigits(t), t).toBeNull();
@@ -51,6 +60,31 @@ describe('the table', () => {
       const s = sumUp(shuffle(i % 2 ? 78 : 22, i % 5 > 0).slice(0, 10), i % VOICES.length);
       expect(Object.values(s).every((v) => v !== undefined && v !== 'undefined.')).toBe(true);
     }
+  });
+});
+
+describe('the readers', () => {
+  it('each have every line, and none has a dash or a loose end', () => {
+    const files = import.meta.glob<string>('../src/core/readers/*.txt', { query: '?raw', import: 'default', eager: true });
+    expect(Object.keys(files)).toHaveLength(READERS.length - CARTRIDGE);
+    expect(new Set(READERS.map((r) => r.id)).size).toBe(READERS.length);
+    for (const [name, text] of Object.entries(files)) {
+      const w = parse(text);
+      for (const [k, n] of Object.entries(PARTS)) expect([name, k, w[k as keyof typeof PARTS].length]).toEqual([name, k, n]);
+      for (const t of Object.entries(w).flatMap(([k, l]) => (k === 'adds' ? [] : l))) expect([t, t.length < 120 && /[.!?]$/.test(t) && !/[\u2013\u2014]/.test(t)]).toEqual([t, true]);
+    }
+  });
+  it('the numbers and the suits are in the right order', () => {
+    const number = ['ace', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+    const suit = [/./, /wand|stick|sta(ff|ves)/i, /cup/i, /sword|blade/i, /coin|pentacle/i];
+    for (const r of READERS) {
+      number.forEach((n, i) => expect(r.second[20 + i]!.toLowerCase(), r.id).toContain(n));
+      for (let k = 1; k < 5; k++) for (let i = 0; i < 4; i++) expect(r.first[4 * k + i], r.id).toMatch(suit[k]!);
+    }
+  });
+  it('the librarian gives the plain meaning', () => {
+    const voice = READERS.findIndex((r) => r.id === 'straight');
+    expect(part({ spread: 1, voice, cards: [{ card: 0, down: false }, { card: 13, down: false }, { card: 77, down: true }] }, 1).words).toBe('An ending that makes room.');
   });
 });
 

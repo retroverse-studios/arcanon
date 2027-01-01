@@ -58,6 +58,8 @@ legend + * { clear: both; }
 .readers label:has(:checked) img { outline-width: 6px; }
 .readers label:has(:checked) b { color: var(--gold); }
 .readers b { font: 400 1.9rem/1.2 var(--disp); }
+.readers { grid-template-columns: repeat(12, 1fr); } .readers label { grid-column: span 4; } .readers .more { grid-column: span 2; gap: 0.5rem; } .readers .more img { aspect-ratio: 1; } .readers .more b { font-size: 1.3rem; } .readers .more span { font-size: 1.05rem; }
+@media (max-width: 64rem) { .readers .more { grid-column: span 3; } }
 .packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 2rem; }
 .packs label { grid-template-columns: 7.5rem 1fr; gap: 1.2rem; }
 .peek { position: relative; display: block; height: 7.4rem; }
@@ -142,6 +144,7 @@ main[data-stage='pick'] .board:is([data-places='5'], [data-places='10']) .label 
 .reader > * { animation: say 0.6s ease-out backwards; }
 .reader > :nth-child(3) { animation-delay: 1.1s; } .reader > :nth-child(4) { animation-delay: 2.9s; } .reader > :nth-child(5) { animation-delay: 4.7s; }
 @keyframes say { from { opacity: 0; transform: translateY(0.4rem); } }
+#another { flex-basis: 100%; margin: 0; } .faces button { padding: 0; width: 3.6rem; height: 3.6rem; min-height: 0; border-radius: 50%; overflow: hidden; } .faces img { display: block; width: 100%; height: 100%; object-fit: cover; } .faces [aria-pressed=true] { outline: 3px solid var(--gold); outline-offset: 2px; }
 .reader .face { width: 9rem; border-radius: 50%; }
 .reader { padding-top: 1.6rem; }
 .sum { display: grid; grid-template-columns: 5rem 1fr; gap: 1.1rem; align-items: center; }
@@ -202,8 +205,9 @@ header a { margin-left: auto; padding: 0.6rem 0; }
 @media (max-width: 34rem) {
   .shelf .open { grid-template-columns: 1fr; gap: 0.6rem; }
   .shelf li { align-items: end; }
-  .readers { grid-template-columns: 1fr; gap: 1rem; }
-  .readers label { grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1rem; }
+  .readers { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .readers label, .readers .more { grid-column: span 1; }
+  .readers label:not(.more) { grid-column: span 2;  grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1rem; }
   .readers img { aspect-ratio: 1; }
   .reader .face { width: 7rem; }
   main { padding: 1.2rem 1rem 2rem; }

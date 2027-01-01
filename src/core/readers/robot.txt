@@ -1,0 +1,118 @@
+# hello
+SCANNING TABLE. DONE.
+Cards detected. Reading them in order.
+Please hold still. I am reading the cards, not you.
+Report follows.
+# manner
+Cups: too many. Feelings: detected. Towel: fetched.
+# adds
+Sum of all cards. Result:
+# big
+Major cards: more than half. Importance: high. Not about lunch.
+Large cards found in large numbers.
+Ratio of big to small: big. Please take this seriously.
+Mostly major cards. I have turned my lamp up.
+# wands
+Mostly wands. These are sticks. Somebody has plans for the sticks.
+Sticks: many. Energy: many. Nap: none scheduled.
+Wands, mostly. Press start.
+Wands exceed half. Fire risk noted.
+# cups
+Cups: too many. Feelings: detected. Towel: fetched.
+Mostly cups. Subject of cups: a person. Name: not given.
+So many cups. This is a feeling. It cannot be rounded.
+Cups exceed half. Recommended action: one hug. I have cold arms.
+# swords
+Mostly swords. Thinking at 100%. Fan is loud.
+Swords: many. Please put one down, handle first.
+Swords, mostly. A conversation is waiting in the queue.
+Swords exceed half. You have sent an error message to yourself.
+# coins
+Mostly coins. Topic: work, or rent. I do not pay rent. I am kept in a cupboard.
+Coins counted. Coins counted again. Total unchanged. Stop.
+So many coins. Task needs hands. You have two.
+Coins exceed half. Progress: slow. Progress: real.
+# mixed
+All suits found. Life contains several things.
+No pattern. Begin with the smallest task.
+No suit exceeds half. Check for what is missing.
+Cards disagree. I agree with all of them. This is causing heat.
+# early
+Major cards only, mostly early. Loading: 10%.
+People cards. Number of people involved: more than you.
+Front of pack. Being new is not a fault.
+Cards face outward. Go outward.
+# middle
+Major cards only, mostly middle. Looking inside. Mind the wires.
+Quiet cards found. Volume set to 1.
+Middle of pack. Loading: 50%.
+Cards face inward. Open the panel gently.
+# late
+Major cards only, mostly late. Loading: 90%.
+Sky cards. Roof detected. Please go outside to view.
+Back of pack. Press finish.
+Weather found in cards. I rust. Take an umbrella.
+# all over
+Major cards from all parts. Story length: long.
+Start, middle and end found. Order: incorrect. Acceptable.
+Early and late cards found. The line is a circle.
+Old files and new files, on one table.
+# upright
+Upside down: 0. Errors: 0. This is suspicious, and good.
+All cards upright. No action required.
+Every card upright. Posture: excellent. Copy it.
+All cards face you. They cannot see you. They are cards.
+# turned
+Upright: 0. I have turned my head round. It is better now.
+All cards upside down. Try the command "opposite".
+Not one upright. Tea advised, for you. Oil, for me.
+All upside down. Status: paused. Status is not: broken.
+# most turned
+More down than up. Please wait.
+Most are upside down. Reduce grip by 20%.
+Mostly upside down. Deadline: none found.
+More than half are turned. Rotate to match.
+# most upright
+Enough are upright. You may proceed.
+Distance to goal: shorter than you reported.
+Some are turned. Repair those. Leave the rest.
+Mostly upright. Instructions are already in your memory.
+# faces
+Faces: several. One may be you. I cannot tell humans apart.
+Table is crowded. Speakers: many. Listeners: 0.
+People detected. Select one. Say hello.
+Another person holds data on this. Request it.
+# numbers
+Aces repeat. 1, 1. New task created.
+Twos repeat. Choose A or B. You cannot choose "A or B".
+Threes repeat. Add helpers.
+Fours repeat. Enter sleep mode.
+Fives repeat. Conflict found. Do not merge by shouting.
+Sixes repeat. Pressure falling.
+Sevens repeat. Thinking. Thinking. Good.
+Eights repeat. Repeat. Repeat. That is the method.
+Nines repeat. Nearly 10.
+Tens repeat. Storage full. Stop adding.
+# cards
+New start. Map: none. Hat: good.
+All parts are on the table. Assemble them.
+Half of the answer is already in memory.
+Growth detected, weeds included.
+Plan: 1. Chair: 1. They match.
+It has always been done this way. Version 1.0.
+Good things: 2. Choices allowed: 1.
+Vehicle is moving. Reins are in your hands.
+Lion in room. Lion likes you. This is rare.
+Quiet mode, with a good lamp. I also have a good lamp.
+The wheel is turning. You did not press anything.
+Weighing. Accuracy: one feather.
+Status: stuck. View: excellent.
+One thing is over. The card has no other meaning.
+Mix a little of this with a little of that. Stir.
+It is fun. It contains a hook.
+Loud noise. Much dust. Restart.
+Storm finished. Visibility: good. Stars: on.
+It looks strange because it is dark. Turn on lamp.
+It is as good as it looks. I have measured.
+Incoming call. It is for you.
+99% complete. Quality: good.

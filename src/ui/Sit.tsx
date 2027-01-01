@@ -1,15 +1,14 @@
 import type { CSSProperties } from 'react';
-import { VOICES } from '../core/reading';
+import { CARTRIDGE, READERS } from '../core/readers';
 import { ORDER, SPREADS } from '../core/spreads';
 import { DECKS, deckFor, portrait } from './decks';
 
 export interface Wishes { asked: string; spread: number; voice: number; all: boolean; turned: boolean; deck: string }
-const MANNER = ['So many sticks. Somebody has plans.', 'All upside down. Never mind. So are bats.', 'The cards disagree. One of them is smiling.'];
 
 /** Before the cards: a question, a spread and somebody to read for you. */
 export function Sit({ wishes, onChange, onReady, onOwn }: { wishes: Wishes; onChange: (w: Wishes) => void; onReady: () => void; onOwn: () => void }) {
   const set = (w: Partial<Wishes>) => onChange({ ...wishes, ...w });
-  const deck = deckFor(wishes.deck, wishes.voice), packs = [{ ...deckFor('', wishes.voice), id: '', name: `${VOICES[wishes.voice]}’s own`, about: '' }, ...DECKS];
+  const deck = deckFor(wishes.deck, wishes.voice), packs = [{ ...deckFor('', wishes.voice), id: '', name: `${READERS[wishes.voice]!.name}’s own`, about: '' }, ...DECKS];
   return (
     <form className="sit" onSubmit={(e) => { e.preventDefault(); onReady(); }}>
       <div className="seat">
@@ -26,11 +25,11 @@ export function Sit({ wishes, onChange, onReady, onOwn }: { wishes: Wishes; onCh
       <fieldset className="who">
         <legend>Who reads for you</legend>
         <div className="readers">
-          {VOICES.map((v, i) => (
-            <label key={v}>
+          {READERS.map((v, i) => (
+            <label key={v.id} className={i < CARTRIDGE ? '' : 'more'}>
               <input type="radio" name="voice" checked={wishes.voice === i} onChange={() => set({ voice: i })} />
-              <img src={portrait(v)} alt="" width={720} height={720} />
-              <span><b>{v}</b>“{MANNER[i]}”</span>
+              <img src={portrait(i)} alt="" width={720} height={720} loading="lazy" />
+              <span><b>{v.name}</b>“{v.manner}”</span>
             </label>
           ))}
         </div>

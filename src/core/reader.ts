@@ -1,4 +1,5 @@
 import words from './words.json';
+import { READERS } from './readers';
 import type { Dealt, Reading } from './reading';
 import { CARDS } from './reading';
 import { SPREADS } from './spreads';
@@ -25,7 +26,7 @@ const NONE = 5, ALL_OVER = 9;
  * comes twice, is nothing to remark on, so it takes four and three.
  */
 export function sumUp(cards: Dealt[], voice: number): Summing {
-  const n = cards.length, big = n > 5, v = words.reader.voices[voice]!;
+  const n = cards.length, big = n > 5, v = READERS[voice]!;
   const most = (counts: number[]) => counts.findIndex((c) => 2 * c > n);
   const suit = [0, 0, 0, 0, 0], part = [0, 0, 0], ranks = new Map<number, number>();
   let total = 0, key = 0, down = 0, faces = 0, again = -1;
@@ -58,7 +59,7 @@ export function sumUp(cards: Dealt[], voice: number): Summing {
     adds: v.adds,
     card,
     name: CARDS[card]!,
-    words: end(words.words[card]![0]![0]!),
+    words: end(v.cards?.[card] ?? words.words[card]![0]![0]!),
   };
 }
 

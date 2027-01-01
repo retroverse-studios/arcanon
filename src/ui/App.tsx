@@ -6,7 +6,7 @@ import { ASKED, NOTE, type Saved, put, read } from '../core/shelf';
 import { shuffle } from '../core/shuffle';
 import { SPREADS } from '../core/spreads';
 import { Board, ask } from './Board';
-import { DECKS, deckFor, portrait, saveDeck, savedDeck } from './decks';
+import { DECKS, deckFor, portrait, saveDeck, small, savedDeck } from './decks';
 import { Fan } from './Fan';
 import { Own } from './Own';
 import { Paper } from './Paper';
@@ -101,7 +101,7 @@ export function App() {
         {stage === 'sit' && <Shelf list={list} deck={(voice) => deckFor(wishes.deck, voice)} onList={setList} onOpen={(r) => lay(r.cards, r)} />}
         {stage === 'shuffle' && (
           <section className="shuffle">
-            <img className="opposite" src={portrait(VOICES[wishes.voice]!)} alt="" />
+            <img className="opposite" src={portrait(wishes.voice)} alt="" />
             <h1>{wishes.spread === 3 ? 'Ask it so that yes or no will do' : 'Think of your question'}</h1>
             <button type="button" className={'pile' + (holding ? ' holding' : '')} autoFocus
               onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setHolding(true); }} onPointerUp={letGo} onPointerCancel={() => setHolding(false)}
@@ -140,7 +140,7 @@ export function App() {
                 {done && spread.reader && !told && <button type="button" className="go" onClick={() => setTold(true)}>Hear the reader out</button>}
                 {sum && (
                   <article className="reader" key={wishes.voice} aria-live="polite">
-                    <img className="face" src={portrait(VOICES[wishes.voice]!)} alt="" />
+                    <img className="face" src={portrait(wishes.voice)} alt="" />
                     <p>{sum.hello}</p>
                     <p>{sum.first}</p>
                     <p>{sum.second}</p>
@@ -151,8 +151,9 @@ export function App() {
                   </article>
                 )}
                 {sum && (
-                  <div className="ask" role="group" aria-label="Ask another reader">
-                    {VOICES.map((v, i) => <button key={v} type="button" aria-pressed={i === wishes.voice} onClick={() => { setWishes({ ...wishes, voice: i }); if (location.hash) history.replaceState(null, '', '#' + toDigits({ ...reading, voice: i })); }}>{v}</button>)}
+                  <div className="ask faces" role="group" aria-labelledby="another">
+                    <p id="another">Ask another reader</p>
+                    {VOICES.map((v, i) => <button key={v} type="button" aria-label={v} title={v} aria-pressed={i === wishes.voice} onClick={() => { setWishes({ ...wishes, voice: i }); if (location.hash) history.replaceState(null, '', '#' + toDigits({ ...reading, voice: i })); }}><img src={small(i)} alt="" width={144} height={144} /></button>)}
                   </div>
                 )}
                 {done && (told || !spread.reader) && (

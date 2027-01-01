@@ -3,6 +3,7 @@ import '@fontsource/alegreya-sans/400.css';
 import '@fontsource/alegreya-sans/700.css';
 import { sumUp } from '../src/core/reader';
 import type { Dealt, Reading } from '../src/core/reading';
+import { READERS } from '../src/core/readers';
 import { CARDS, VOICES, part, toDigits } from '../src/core/reading';
 import { below, shuffle } from '../src/core/shuffle';
 import { ORDER, SPREADS } from '../src/core/spreads';
@@ -12,7 +13,7 @@ import './style.css';
 /* The welcome page. It deals with the table's own shuffle, and says the table's own words. */
 const by = (id: string) => document.getElementById(id)!;
 const two = (n: number) => String(n).padStart(2, '0');
-const PACKS = DECKS.filter((d) => d.reader), own = (voice: number) => deckFor('', voice);
+const PACKS = DECKS.filter((d) => d.readers.length), own = (voice: number) => deckFor('', voice);
 const face = (d: Deck, n: number | 'back', small = false) => `app/cards/${d.id}/${small ? 'small/' : ''}card-${n === 'back' ? n : two(n)}.webp`;
 const THREE = 1;
 
@@ -101,18 +102,24 @@ function drift(now: number) {
 }
 hear(0);
 
-/* what each reader makes of the same cards */
-const three = by('three');
-function compare(cards: Dealt[]) {
-  VOICES.forEach((_, v) => {
-    const s = sumUp(cards, v);
-    three.children[v]!.querySelector('.sample')!.replaceChildren(...cards.map((c) => make('img', { src: face(own(v), c.card, true), alt: title(c), className: c.down ? 'down' : '', width: 240, height: 354 })));
-    three.children[v]!.querySelector('blockquote')!.replaceChildren(make('p', {}, s.hello), make('p', {}, s.first), make('p', {}, s.second));
+/* what three of the readers make of the same cards */
+const three = by('three'), who = (id: string) => READERS.findIndex((r) => r.id === id);
+function compare(cards: Dealt[], trio: number[]) {
+  trio.forEach((v, i) => {
+    const s = sumUp(cards, v), f = three.children[i]!;
+    (f.firstElementChild as HTMLImageElement).src = `app/art/${READERS[v]!.id}.webp`;
+    f.querySelector('figcaption')!.textContent = READERS[v]!.name;
+    f.querySelector('.sample')!.replaceChildren(...cards.map((c) => make('img', { src: face(own(v), c.card, true), alt: title(c), className: c.down ? 'down' : '', width: 240, height: 354 })));
+    f.querySelector('blockquote')!.replaceChildren(make('p', {}, s.hello), make('p', {}, s.first), make('p', {}, s.second));
   });
 }
-three.append(...VOICES.map((v) => make('figure', {}, make('img', { src: `app/art/${v.toLowerCase()}.webp`, alt: '', width: 720, height: 720, loading: 'lazy' }), make('figcaption', {}, v), make('div', { className: 'sample' }), make('blockquote'))));
-by('other').onclick = () => compare(shuffle(CARDS.length, true).slice(0, 3));
-compare([{ card: 17, down: false }, { card: 38, down: true }, { card: 34, down: false }]);
+three.append(...[0, 1, 2].map(() => make('figure', {}, make('img', { alt: '', width: 720, height: 720, loading: 'lazy' }), make('figcaption'), make('div', { className: 'sample' }), make('blockquote'))));
+let queue = READERS.map((_, i) => i).filter((i) => i && i !== who('pirate') && i !== who('grandma'));          // everybody gets a turn before anybody has two
+by('other').onclick = () => {
+  if (queue.length < 3) queue = READERS.map((_, i) => i);
+  compare(shuffle(CARDS.length, true).slice(0, 3), [0, 1, 2].map(() => queue.splice(below(queue.length), 1)[0]!));
+};
+compare([{ card: 17, down: false }, { card: 38, down: true }, { card: 34, down: false }], [0, who('pirate'), who('grandma')]);
 
 /* the six spreads, as small tables */
 by('spreads').append(...ORDER.map((id) => {

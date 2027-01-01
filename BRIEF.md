@@ -12,7 +12,7 @@ A visit to a reader, in a browser, on a computer or a phone. You sit down, think
 
 ## Built, 2026-12-25
 
-- The table: six spreads, both packs, cards upside down or not, the fan, and three readers.
+- The table: six spreads, both packs, cards upside down or not, the fan, and fourteen readers.
 - The Celtic Cross, which Michael saved for this version. The places use the cartridge's five kinds of reading. With ten cards down, the reader needs four people or three of a number before it remarks on them.
 - A link that holds a reading.
 - A welcome page at `arcanon.retroverse.studio`, where a fortune teller has three cards out ready to turn. The table is under `/app/`.
@@ -24,9 +24,8 @@ A visit to a reader, in a browser, on a computer or a phone. You sit down, think
 
 ## Next, *proposed*
 
-1. **More readers.** ASTRON has ten storytellers, a pirate and a grandmother among them. Each needs about 74 lines here for the summing up.
-2. **More for each card**, at the table. The book has what is in the picture, both ways up, a question answered, and the cards it is easily mixed up with. A page for each card on the site could use the same words. Still to write: words of its own for the Celtic Cross.
-3. **A reading written live** by a language model, only for somebody who brings their own key, with a plain note that the cards and question leave the computer.
-4. **A desktop version**, as the other two have.
+1. **More for each card**, at the table. The book has what is in the picture, both ways up, a question answered, and the cards it is easily mixed up with. A page for each card on the site could use the same words. Still to write: words of its own for the Celtic Cross.
+2. **A reading written live** by a language model, only for somebody who brings their own key, with a plain note that the cards and question leave the computer.
+3. **A desktop version**, as the other two have.
 
 Not decided: whether to offer the 1909 cards beside our own. They would have to be scans of the first printing, and the name on the box is a trade mark.
